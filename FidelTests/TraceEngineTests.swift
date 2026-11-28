@@ -427,10 +427,10 @@ final class TraceEngineTests: XCTestCase {
     func testTracingLoadHotspotBreakdown() throws {
         // 1. Stroke JSON decode (9.7MB) — what StrokeDataRepository does on first access.
         let url = try XCTUnwrap(Bundle.main.url(forResource: "fidel_stroke_data", withExtension: "json"))
-        var start = Date()
+        var start = threadCPUTimeMs()
         let rawData = try Data(contentsOf: url)
         let store = try JSONDecoder().decode(StrokeDataStore.self, from: rawData)
-        let decodeMs = Date().timeIntervalSince(start) * 1000
+        let decodeMs = threadCPUTimeMs() - start
         print("[perf] stroke JSON decode: \(Int(decodeMs)) ms for \(store.characters.count) characters")
 
         // 2. Region build for one typical character at canvas size.
@@ -440,7 +440,7 @@ final class TraceEngineTests: XCTestCase {
         let glyphPath = PathExtractor.shared.extractCGPath(for: data.character, size: size)
         let glyphStrokeWidth = PathExtractor.shared.glyphStrokeWidth(for: data.character, size: size)
 
-        start = Date()
+        start = threadCPUTimeMs()
         _ = StrokeRegionBuilder.shared.regions(
             characterKey: "perf-\(characterId)",
             glyphPath: glyphPath,
@@ -449,11 +449,17 @@ final class TraceEngineTests: XCTestCase {
             glyphStrokeWidth: glyphStrokeWidth,
             recordingGlyphScale: 0.58
         )
-        let buildMs = Date().timeIntervalSince(start) * 1000
+        let buildMs = threadCPUTimeMs() - start
         print("[perf] region build \(characterId): \(Int(buildMs)) ms")
 
         XCTAssertLessThan(decodeMs, 1500, "stroke JSON decode took \(Int(decodeMs)) ms")
         XCTAssertLessThan(buildMs, 1500, "region build took \(Int(buildMs)) ms")
+    }
+
+    /// CPU time spent on the calling thread, so the budgets above measure the
+    /// work itself and not time spent descheduled on a busy CI runner.
+    private func threadCPUTimeMs() -> Double {
+        Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)) / 1_000_000
     }
 
     private func alphaPixelCount(_ image: CGImage) -> Int {
