@@ -8,6 +8,7 @@
 .github/workflows/public.yml
 .gitignore
 .mcp.json
+AGENTS.md
 CONTRIBUTING.md
 GLOSSARY.md
 LICENSE

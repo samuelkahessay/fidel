@@ -57,4 +57,4 @@ The manifest references 3,320 clips totalling 41.6 MB (median 11.4 KB, p95 20.2 
 
 ## Content pipeline
 
-The web build reads `Fidel/Data/*.json`, `Fidel/Audio` and `Fidel/fidel_stroke_data.json` directly and writes derived assets into the build output only. Nothing under `web/` stores a copy of content. Gzipped sizes of the content JSON: vocabulary 21 KB, phrases 25 KB, patterns 15 KB, conversations 17 KB, cultural notes 18 KB, everything else under 5 KB each.
+The web build reads `curriculum/Data/*.json`, `curriculum/Audio` and `curriculum/fidel_stroke_data.json` directly and writes derived assets into the build output only. Nothing under `web/` stores a copy of content. Gzipped sizes of the content JSON: vocabulary 21 KB, phrases 25 KB, patterns 15 KB, conversations 17 KB, cultural notes 18 KB, everything else under 5 KB each.
