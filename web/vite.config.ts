@@ -9,8 +9,20 @@ const base = process.env.FIDEL_BASE ?? '/'
 
 export default defineConfig({
   base,
+  // Only these two public settings from Vercel's Supabase integration belong in the bundle.
+  define: process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY ? {
+    'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(process.env.SUPABASE_URL),
+    'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify(process.env.SUPABASE_PUBLISHABLE_KEY),
+  } : {},
   server: { fs: { allow: [path.resolve(__dirname, '..')] } },
   plugins: [
+    {
+      name: 'fidel-official-links',
+      transformIndexHtml(html) {
+        return process.env.VITE_FIDEL_OFFICIAL === 'true' ? html :
+          html.replace(/<section [^>]*aria-labelledby="coffee-title"[^>]*>[\s\S]*?<\/section>/, '')
+      },
+    },
     preact(),
     fidelContent(),
     VitePWA({
@@ -21,7 +33,9 @@ export default defineConfig({
         name: 'Fidel — Learn Amharic',
         short_name: 'Fidel',
         description: 'Learn the Amharic script, words and phrases. Works offline.',
-        start_url: `${base}app/`,
+        // Keep the identity of installations made before the app moved to the root.
+        id: `${base}app/`,
+        start_url: base,
         scope: base,
         display: 'standalone',
         background_color: '#F6F0E4',
@@ -57,8 +71,10 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       input: {
-        landing: path.resolve(__dirname, 'index.html'),
-        app: path.resolve(__dirname, 'app/index.html'),
+        app: path.resolve(__dirname, 'index.html'),
+        privacy: path.resolve(__dirname, 'privacy/index.html'),
+        about: path.resolve(__dirname, 'about/index.html'),
+        legacy: path.resolve(__dirname, 'app/index.html'),
       },
     },
   },

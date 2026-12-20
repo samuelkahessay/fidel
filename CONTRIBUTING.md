@@ -1,10 +1,10 @@
 # Contributing to Fidel
 
-Thanks for helping people learn Amharic. There are two kinds of contribution, and the first needs no Swift at all.
+Thanks for helping people learn Amharic. The primary app runs in a browser. You can work on the web app and shared content with Node.js and npm.
 
 ## Fixing Amharic content
 
-All learner-facing content lives in plain JSON in [`Fidel/Data`](Fidel/Data):
+All learner-facing content lives in plain JSON in [`curriculum/Data`](curriculum/Data):
 
 | File | What it holds |
 |---|---|
@@ -23,47 +23,19 @@ If you spot a wrong translation, an unnatural phrase, a misspelling or a transli
 
 Transliteration follows the app's simplified scheme (for example `t'ena yist'illiany` for ጤና ይስጥልኝ). Keep new entries consistent with the ones around them. Changing Amharic text in `phrases.json`, `vocabulary.json` or `conversations.json` may leave its bundled pronunciation clip out of date. That's fine; mention it in the pull request.
 
-## Changing the app
+## Changing the web app
 
-Requirements: Xcode 26 and an iOS 26 simulator. See the [README](README.md#building) to build and run the tests.
+Start with the [web setup](README.md#run-the-web-app). Work in `web/src` and keep the curriculum in `curriculum/Data`. The Vite plugin builds web assets from the shared files. Keep links relative to the site base and test both phone and desktop layouts.
 
-Before opening a pull request, run the same checks CI runs:
+From `web/`, run `npm test` for shared learning rules and `FIDEL_BASE=/fidel/ npm run e2e` for the production build, navigation, offline use and accessibility. Add a test for changed behaviour. Check the [platform differences](web/PARITY.md) when a feature affects both clients.
 
-```bash
-xcrun swift-format format --in-place --recursive Fidel FidelTests
-```
+## Native changes
 
-```bash
-swiftlint lint --strict --baseline .swiftlint-baseline.json
-```
-
-```bash
-xcodebuild test -project Fidel.xcodeproj -scheme Fidel -destination 'platform=iOS Simulator,name=iPhone 17 Pro' DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY=-
-```
-
-Guidelines:
-
-- **Keep changes focused.** One feature or fix per pull request, with tests for logic changes. Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages (`feat:`, `fix:`, `docs:`, …).
-- **Architecture:** SwiftUI views, `@Observable` view models, repositories for data access, services for logic. Content comes from `Fidel/Data` through `LessonRepository`.
-- **Zero warnings.** CI fails on build warnings. `.swiftlint-baseline.json` lists known structural debt; please don't add to it.
-- **No secrets.** The app must keep working offline with no API keys.
-- **Run `git config blame.ignoreRevsFile .git-blame-ignore-revs`** once so `git blame` skips the bulk reformat.
-
-## Changing the web version
-
-The browser version in `web/` mirrors the app's logic in TypeScript. If you change scheduling, recommendations, streaks, backups or tracing in Swift, regenerate the shared fixtures and make the web pass them too:
-
-```bash
-xcodebuild test -project Fidel.xcodeproj -scheme Fidel -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:FidelTests/GoldenFixtureTests DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY=- TEST_RUNNER_FIDEL_WRITE_GOLDEN=1
-```
-
-```bash
-cd web && npm test && npm run e2e
-```
+Submit Swift changes in [fidel-ios](https://github.com/samuelkahessay/fidel-ios). Update shared fixtures here and run the web tests before publishing a curriculum version.
 
 ## Reporting bugs
 
-Use the [bug report template](../../issues/new?template=bug-report.yml). Include the iOS version, device, and steps to reproduce.
+Use the [bug report template](../../issues/new?template=bug-report.yml). Include your device, browser or iOS version, and steps to reproduce.
 
 ## Code of conduct
 

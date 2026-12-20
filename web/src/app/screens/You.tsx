@@ -3,7 +3,10 @@ import { achievements } from '../../logic/achievements'
 import { BackupError } from '../../logic/backup'
 import { type Tier, tiers, tierSubtitle } from '../../logic/planner'
 import { level, levelProgress, todayXP } from '../../logic/progress'
+import { AccountPanel } from '../AccountPanel'
+import { accountsEnabled } from '../account'
 import { downloadAllAudio } from '../audio'
+import { href } from '../router'
 import { actions, progress, settings, trace } from '../store'
 import { Bar, Icon, Ring, ScreenHeader } from '../ui'
 
@@ -44,7 +47,8 @@ export function You() {
 
   return (
     <div class="stack">
-      <ScreenHeader title="You" amharic="አንተ" subtitle="Your learning record, pace, achievements and backups. Stored only in this browser." />
+      <ScreenHeader title="You" amharic="አንተ" subtitle={accountsEnabled ? 'Your learning record, pace, achievements and backups.' : 'Your learning record, pace, achievements and backups. Stored only in this browser.'} />
+      <AccountPanel />
 
       <section class="card row">
         <Ring value={levelProgress(p)} size={96} stroke={9} color="var(--gold)" label={`Level ${level(p)}, ${p.totalXP % 100} of 100 XP to next level`}>
@@ -112,7 +116,8 @@ export function You() {
       <h2 class="section-label">Offline</h2>
       <section class="card stack">
         <p class="secondary" style={{ margin: 0 }}>
-          Lessons and practice work offline once loaded. Audio downloads as you listen; download everything (about 42 MB) to hear every clip offline.
+          Lessons work offline after the first visit. Audio and tracing guides are saved as you use them.
+          Download all audio (about 42 MB) to hear every clip offline.
         </p>
         {download && download.done < download.total ? (
           <Bar value={download.done / download.total} label="Audio download" />
@@ -122,6 +127,12 @@ export function You() {
           </button>
         )}
       </section>
+
+      <h2 class="section-label">About</h2>
+      <div class="list">
+        <a class="list-item" href={`${import.meta.env.BASE_URL}about/`}><span class="grow">About Fidel</span><Icon name="chevron" /></a>
+        <a class="list-item" href={href('selam')}><span class="grow">Selam on iPhone</span><Icon name="chevron" /></a>
+      </div>
     </div>
   )
 }

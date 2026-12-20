@@ -5,7 +5,7 @@ import { content, openApp } from './helpers'
 
 test('tracing a character along its strokes completes it and awards XP', async ({ page }) => {
   const data = await content(page)
-  const strokes = ((await (await page.request.get('/strokes/0-1.json')).json()) as { strokes: RecordedStroke[] }).strokes
+  const strokes = ((await (await page.request.get('./strokes/0-1.json')).json()) as { strokes: RecordedStroke[] }).strokes
   const traceable = traceableStrokes(strokes, canvasSize, data.glyphStrokeWidths['0-1']!, recordingGlyphScale, standardTuning)
 
   await openApp(page, 'practice/tracing/0-1')

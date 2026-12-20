@@ -1,7 +1,7 @@
 /**
- * Build-time bridge from the iOS app's content to the web app.
+ * Build-time packaging for the shared curriculum.
  *
- * Everything under ../Fidel is the source of truth. This plugin reads it at
+ * Everything under ../curriculum is the source of truth. This plugin reads it at
  * dev/build time and serves or emits derived assets; nothing is copied into
  * web/ source. Emitted:
  *   content.json       all learner content plus an audio lookup map
@@ -13,10 +13,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
 
-const appRoot = path.resolve(__dirname, '../../Fidel')
+const appRoot = path.resolve(__dirname, '../../curriculum')
 const dataDir = path.join(appRoot, 'Data')
 /** Glyph stroke widths measured by the iOS app (CoreText) for the tracing corridor; see FidelTests/GoldenFixtureTests.swift. */
-const traceFixture = path.resolve(__dirname, '../../FidelTests/Golden/trace.json')
+const traceFixture = path.resolve(__dirname, '../../fixtures/trace.json')
 
 const readJSON = (file: string) => JSON.parse(fs.readFileSync(path.join(dataDir, `${file}.json`), 'utf8'))
 

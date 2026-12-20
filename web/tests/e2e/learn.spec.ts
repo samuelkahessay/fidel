@@ -1,19 +1,50 @@
 import { expect, test } from '@playwright/test'
 import { openApp, totalXP } from './helpers'
 
-test('landing page links into the app and the App Store', async ({ page }) => {
-  await page.goto('/')
+test('the root opens straight into a lesson recommendation', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Greetings & Introductions' })).toBeVisible()
+  await page.getByRole('link', { name: 'Start lesson' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Greetings & Introductions' })).toBeVisible()
+  await page.getByRole('link', { name: 'Today' }).click()
+  await expect(page.getByRole('link', { name: 'Continue lesson' })).toHaveAttribute('href', '#/lesson/1')
+})
+
+test('old app bookmarks preserve the lesson, query and progress', async ({ page, baseURL }) => {
+  await page.goto('./app/?from=bookmark#/lesson/3')
+  await expect(page).toHaveURL(new URL('./?from=bookmark#/lesson/3', baseURL).href)
+  await expect(page.getByRole('heading', { name: 'Questions & Directions' })).toBeVisible()
+  await page.getByRole('link', { name: 'Today' }).click()
+  await expect(page.getByRole('link', { name: 'Continue lesson' })).toHaveAttribute('href', '#/lesson/3')
+  await page.reload()
+  await expect(page.getByRole('link', { name: 'Continue lesson' })).toHaveAttribute('href', '#/lesson/3')
+})
+
+test('About keeps the feature overview and links back to Today', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('link', { name: 'About Fidel' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Amharic')
-  await expect(page.getByRole('link', { name: 'Get it on the App Store' })).toHaveAttribute('href', /apps\.apple\.com/)
-  await page.getByRole('link', { name: 'Try it in your browser' }).click()
+  await expect(page.getByRole('link', { name: 'Fidel for iPhone' })).toHaveAttribute('href', /apps\.apple\.com/)
+  await page.getByRole('link', { name: 'Start learning' }).click()
   await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible()
 })
 
-test('Today recommends the first lesson and Continue opens it', async ({ page }) => {
+test('the old feature link still opens the overview', async ({ page, baseURL }) => {
+  await page.goto('./#features')
+  await expect(page).toHaveURL(new URL('./about/#features', baseURL).href)
+  await expect(page.locator('#features')).toBeInViewport()
+})
+
+test('practice shortcuts stay on screen without horizontal scrolling', async ({ page }) => {
   await openApp(page)
-  await expect(page.getByRole('heading', { name: 'Start a new lesson' })).toBeVisible()
-  await page.getByRole('link', { name: 'Continue' }).click()
-  await expect(page.getByRole('heading', { name: 'Greetings & Introductions' })).toBeVisible()
+  for (const width of [320, 390, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    await expect(page.getByRole('link', { name: 'Conversations' })).toBeInViewport()
+  }
+  await page.getByRole('link', { name: 'Flashcards' }).click()
+  await expect(page.getByRole('heading', { name: 'Flashcards' })).toBeVisible()
 })
 
 test('Learn shows eight open lessons in themed sections with mastery rings', async ({ page }) => {
@@ -55,6 +86,6 @@ test('role-play hides your lines until you reveal them', async ({ page }) => {
 test('moving from one lesson to another resets the completion state', async ({ page }) => {
   await openApp(page, 'lesson/1')
   await page.getByRole('button', { name: 'Complete lesson' }).click()
-  await page.goto('/app/#/lesson/2')
+  await page.goto('./#/lesson/2')
   await expect(page.getByRole('button', { name: 'Complete lesson' })).toBeVisible()
 })

@@ -42,23 +42,23 @@ def repo_root() -> Path:
 
 
 def load_phrases(root: Path) -> list[dict]:
-    return json.loads((root / "Fidel" / "Data" / "phrases.json").read_text(encoding="utf-8"))
+    return json.loads((root / "curriculum" / "Data" / "phrases.json").read_text(encoding="utf-8"))
 
 
 def load_fidel_chart(root: Path) -> list[dict]:
-    return json.loads((root / "Fidel" / "Data" / "fidel_chart.json").read_text(encoding="utf-8"))
+    return json.loads((root / "curriculum" / "Data" / "fidel_chart.json").read_text(encoding="utf-8"))
 
 
 def load_sentence_exercises(root: Path) -> list[dict]:
-    return json.loads((root / "Fidel" / "Data" / "sentence_exercises.json").read_text(encoding="utf-8"))
+    return json.loads((root / "curriculum" / "Data" / "sentence_exercises.json").read_text(encoding="utf-8"))
 
 
 def load_vocabulary(root: Path) -> list[dict]:
-    return json.loads((root / "Fidel" / "Data" / "vocabulary.json").read_text(encoding="utf-8"))
+    return json.loads((root / "curriculum" / "Data" / "vocabulary.json").read_text(encoding="utf-8"))
 
 
 def load_conversations(root: Path) -> list[dict]:
-    return json.loads((root / "Fidel" / "Data" / "conversations.json").read_text(encoding="utf-8"))
+    return json.loads((root / "curriculum" / "Data" / "conversations.json").read_text(encoding="utf-8"))
 
 
 def source_hash(text: str, voice: str) -> str:
@@ -296,17 +296,17 @@ def catalog_rows(root: Path) -> list[dict]:
     active_rows = active_manifest_rows(root)
     female_catalog_rows = [
         row for row in female_rows(root)
-        if (root / "Fidel" / row["file"]).exists()
+        if (root / "curriculum" / row["file"]).exists()
     ]
     return active_rows + female_catalog_rows
 
 
 def app_manifest_path(root: Path) -> Path:
-    return root / "Fidel" / "Data" / "audio_manifest.json"
+    return root / "curriculum" / "Data" / "audio_manifest.json"
 
 
 def catalog_path(root: Path) -> Path:
-    return root / "Fidel" / "Data" / "audio_catalog.json"
+    return root / "curriculum" / "Data" / "audio_catalog.json"
 
 
 def write_json(path: Path, rows: list[dict]) -> None:
@@ -406,7 +406,7 @@ def validate(root: Path, rows: list[dict], *, allow_duplicate_content: bool) -> 
         if row["sourceTextHash"] != source_hash(row["text"], row["voice"]):
             errors.append(f"{row_id}: stale source hash")
 
-        file_path = root / "Fidel" / row["file"]
+        file_path = root / "curriculum" / row["file"]
         if not file_path.exists():
             errors.append(f"{row_id}: missing audio file {file_path}")
         elif file_path.stat().st_size == 0:
@@ -440,10 +440,10 @@ def synthesize(root: Path, rows: list[dict], force: bool) -> None:
 
     endpoint = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
     for row in rows:
-        output = root / "Fidel" / row["file"]
+        output = root / "curriculum" / row["file"]
         output.parent.mkdir(parents=True, exist_ok=True)
         if output.exists() and not force:
-            print(f"skipped existing {output.relative_to(root / 'Fidel')}")
+            print(f"skipped existing {output.relative_to(root / 'curriculum')}")
             continue
 
         tts_text = row["text"]
@@ -479,7 +479,7 @@ def synthesize(root: Path, rows: list[dict], force: bool) -> None:
             try:
                 with request.urlopen(req, timeout=30) as response:
                     output.write_bytes(response.read())
-                print(f"generated {output.relative_to(root / 'Fidel')}")
+                print(f"generated {output.relative_to(root / 'curriculum')}")
                 break
             except error.HTTPError as exc:
                 if exc.code in {429, 500, 503} and attempt < 5:
@@ -533,19 +533,19 @@ def main() -> None:
         # bundled-files test.
         generated_fidel_rows = [
             row for row in fidel_rows(root)
-            if (root / "Fidel" / row["file"]).exists()
+            if (root / "curriculum" / row["file"]).exists()
         ]
         generated_vocab_rows = [
             row for row in vocabulary_rows(root)
-            if (root / "Fidel" / row["file"]).exists()
+            if (root / "curriculum" / row["file"]).exists()
         ]
         generated_conversation_rows = [
             row for row in conversation_line_rows(root)
-            if (root / "Fidel" / row["file"]).exists()
+            if (root / "curriculum" / row["file"]).exists()
         ]
         generated_word_rows = [
             row for row in word_rows(root)
-            if (root / "Fidel" / row["file"]).exists()
+            if (root / "curriculum" / row["file"]).exists()
         ]
         write_json(
             app_manifest_path(root),

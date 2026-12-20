@@ -21,8 +21,8 @@ body:
   - type: input
     id: device
     attributes:
-      label: Device and iOS version
-      placeholder: iPhone 16 Pro, iOS 26.1
+      label: Device, operating system and browser (if applicable)
+      placeholder: MacBook Air, macOS 26, Safari 26
     validations:
       required: true
   - type: dropdown
@@ -30,7 +30,7 @@ body:
     attributes:
       label: Where?
       options:
+        - Web app
         - iOS app
-        - Web version
     validations:
       required: true

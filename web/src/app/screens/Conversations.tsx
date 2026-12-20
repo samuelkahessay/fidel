@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks'
+import { starterKitLabel } from '../../starterKit'
 import { href } from '../router'
 import { actions, progress, requireContent } from '../store'
 import { Empty, Icon, PlayButton, TopBar } from '../ui'
@@ -9,6 +10,12 @@ export function Conversations() {
   return (
     <div class="stack">
       <TopBar title="Conversations" />
+      {import.meta.env.VITE_FIDEL_OFFICIAL === 'true' && <aside class="card stack">
+        <strong>Order coffee in Amharic</strong>
+        <span>Listen to the server, then try the customer’s lines.</span>
+        <a href="https://payhip.com/b/Ar5hm?utm_source=app&utm_medium=referral&utm_content=conversations">Free coffee lesson and CA$7 audio pack</a>
+        <a href="https://payhip.com/b/EO9bn?utm_source=app&utm_medium=referral&utm_content=conversations">{starterKitLabel}</a>
+      </aside>}
       <div class="list">
         {content.conversations.map((c) => (
           <a key={c.id} class="list-item" href={href('conversation', c.id)}>

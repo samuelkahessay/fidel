@@ -3,6 +3,8 @@ import { type AudioKind, clipPath, play, playing } from './audio'
 import { back } from './router'
 
 const paths: Record<string, string> = {
+  pen: 'm16 4 4 4M3 21l5-1L21 7a2.8 2.8 0 0 0-4-4L4 16l-1 5Zm1-5 4 4',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
   sun: 'M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
   map: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14',
   stack: 'M12 3 2 8l10 5 10-5-10-5zm-10 9 10 5 10-5M2 16l10 5 10-5',
@@ -83,7 +85,7 @@ export function Bar({ value, label }: { value: number; label: string }) {
 }
 
 /** Speaker button for a bundled clip; renders nothing when no clip exists. */
-export function PlayButton({ kind, id, path, label = 'Play pronunciation' }: { kind?: AudioKind; id?: string; path?: string | null; label?: string }) {
+export function PlayButton({ kind, id, path, label = 'Generated pronunciation' }: { kind?: AudioKind; id?: string; path?: string | null; label?: string }) {
   const clip = path ?? (kind && id ? clipPath(kind, id) : null)
   if (!clip) return null
   const key = kind && id ? `${kind}:${id}` : clip

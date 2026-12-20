@@ -1,8 +1,33 @@
 # Fidel — Learn Amharic
 
-Fidel is an iOS app for English speakers learning Amharic, the working language of Ethiopia. It teaches the Ge'ez script (ፊደል, *fidel*) alongside practical vocabulary, phrases, grammar and conversations. Everything runs on the device: no account, no server, no API keys.
+[Start learning](https://samuelkahessay.github.io/fidel/) · [iOS source](https://github.com/samuelkahessay/fidel-ios) · [Suggest a correction](https://github.com/samuelkahessay/fidel/issues/new?template=content-correction.yml)
 
-Built with SwiftUI and SwiftData for iOS 26.
+Fidel is a web-first Amharic course for English speakers. Learn the Ge'ez script (ፊደል, *fidel*), build vocabulary and practice conversations in your browser. Open **Today** to start a lesson or pick up where you left off. No account or installation is required.
+
+The browser app saves progress in IndexedDB. After the first online visit, lessons work offline. Audio and tracing guides are cached as you use them. For every pronunciation clip offline, choose **You → Download all audio**. Export a backup under **You** before clearing site data or switching browsers.
+
+## Run the web app
+
+Use Node.js 22 and npm from the repository root.
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open the local URL Vite prints. The [web app](web) uses Preact and TypeScript. Its build reads the shared curriculum, bundled audio and stroke data directly from [curriculum](curriculum). The [native iOS app](https://github.com/samuelkahessay/fidel-ios) uses the same data and supports compatible JSON backups. See [platform differences](web/PARITY.md).
+
+From `web/`, run the following checks.
+
+```bash
+npm test
+npm run build
+npx playwright install chromium webkit
+npm run e2e
+```
+
+The [Pages workflow](.github/workflows/pages.yml) tests a production build under the repository path and deploys from `main`. Run `FIDEL_BASE=/fidel/ npm run e2e` to exercise that path locally. The site root opens Today, `#/learn` opens the lesson path, and `about/` contains the product overview. Old `app/` links retain their route.
 
 ## What's inside
 
@@ -12,13 +37,13 @@ Built with SwiftUI and SwiftData for iOS 26.
 
 **Reference.** The full Fidel chart, a phrasebook, vocabulary by category, Ethiopian numbers, months, ordinals and fractions, and cultural notes.
 
-**Selam.** A conversational tutor that runs on Apple's on-device model (Foundation Models). It explains in English and quotes Amharic only from Fidel's own curriculum, through tool calls into the bundled data. It appears only on devices with Apple Intelligence turned on.
+**Selam (iOS only).** A conversational tutor that runs on Apple's on-device model (Foundation Models). It explains in English and quotes Amharic only from Fidel's own curriculum, through tool calls into the bundled data. It appears only on devices with Apple Intelligence turned on.
 
-**Progress.** XP, streaks with weekly freezes, achievements, optional iCloud sync, and JSON backup and restore.
+**Progress.** XP, streaks with weekly freezes, achievements and JSON backup and restore. iCloud sync is available on iOS.
 
 ## Content
 
-All learner-facing content is plain JSON in [`Fidel/Data`](Fidel/Data):
+All learner-facing content is plain JSON in [`curriculum/Data`](curriculum/Data):
 
 | Content | Count |
 |---|---|
@@ -33,58 +58,11 @@ All learner-facing content is plain JSON in [`Fidel/Data`](Fidel/Data):
 | Reading passages | 5 |
 | Bundled pronunciation clips | 3,320 |
 
-Pronunciation audio was generated with Azure neural voices and is bundled as MP3s in `Fidel/Audio`, indexed by `Fidel/Data/audio_manifest.json`. See [`docs/audio-asset-library.md`](docs/audio-asset-library.md) before changing audio.
+Pronunciation audio was generated with Azure neural voices and is bundled as MP3s in `curriculum/Audio`, indexed by `curriculum/Data/audio_manifest.json`. See [`docs/audio-asset-library.md`](docs/audio-asset-library.md) before changing audio.
 
-## Building
+## Curriculum releases
 
-Requirements: Xcode 26 or later and an iOS 26 simulator or device.
-
-1. Clone the repo and open `Fidel.xcodeproj`.
-2. Pick an iOS 26 simulator and press Run. No signing team is needed for the simulator.
-3. To run on a device, select the **Fidel** target → **Signing & Capabilities**, choose your team, and change the bundle identifier (for example `com.yourname.fidel`).
-
-Run the tests with **Product → Test**, or from the command line:
-
-```bash
-xcodebuild test -project Fidel.xcodeproj -scheme Fidel -destination 'platform=iOS Simulator,name=iPhone 17 Pro' DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY=-
-```
-
-Optional pieces:
-
-- **iCloud sync** uses the CloudKit container `iCloud.dev.skahessay.learnamharic`. For sync in your own build, create a container under your team and update `Fidel/Fidel.entitlements` and `Fidel/FidelRelease.entitlements`. Without it the app runs on local storage.
-- **Selam** needs no key. It appears only where Apple Intelligence is available: an Apple Intelligence–capable device, or the simulator on a Mac with Apple Intelligence enabled.
-
-## Web version
-
-A browser version lives in [`web/`](web): the same content, lessons, practice modes and tracing, installable and usable offline. It reads `Fidel/Data` at build time and shares golden test fixtures with the iOS app, so the two stay in step. See [`web/PARITY.md`](web/PARITY.md) for what differs and why.
-
-```bash
-cd web && npm install && npm run dev
-```
-
-`npm test` runs the shared golden fixtures, and `npm run e2e` runs the Playwright suite against a production build. The site deploys to GitHub Pages from `.github/workflows/pages.yml`.
-
-## Project layout
-
-```
-Fidel/
-├── FidelApp.swift, ContentView.swift   App entry and tab shell
-├── Data/          Bundled content (JSON) and audio manifests
-├── Audio/         Generated pronunciation MP3s
-├── Models/        SwiftData models and content types
-├── Repositories/  Content, progress and audio access
-├── Services/      Spaced repetition, planning, tracing, audio, Selam
-├── Sync/          CloudKit sync store and record mapping
-├── ViewModels/    Observable feature state
-└── Views/         SwiftUI screens and components
-FidelTests/        Unit tests
-Packages/SyncKit/  Vendored CloudKit sync engine
-web/               Browser version (Vite + Preact + TypeScript)
-```
-
-## Design
-
-Fidel uses a calm, warm palette: terracotta `#B55130`, eucalyptus `#4B7A64` and gold `#CF9A2E` on a paper background (`#F6F0E4`) with dark ink (`#221C16`). Each color has a dark-mode variant in [`Theme.swift`](Fidel/Views/Theme.swift).
+The [free iOS app](https://github.com/samuelkahessay/fidel-ios) bundles a pinned version of the [curriculum](curriculum). Report corrections here so both apps benefit. See the [release guide](docs/repository-split.md) for the update process.
 
 ## Contributing
 
@@ -92,4 +70,4 @@ Contributions are welcome, especially corrections to Amharic content from native
 
 ## License
 
-Fidel is released under the [MIT License](LICENSE).
+See the existing [MIT License](LICENSE) for the software. This repository split makes no change to existing permissions.

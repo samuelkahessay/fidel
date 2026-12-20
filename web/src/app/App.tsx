@@ -1,5 +1,7 @@
 import type { ComponentChildren } from 'preact'
 import { href, route } from './router'
+import { changingProfile } from './account'
+import { owner, saveFailed } from './store'
 import { Icon } from './ui'
 import { Today } from './screens/Today'
 import { Learn } from './screens/Learn'
@@ -14,12 +16,12 @@ const tabs = [
   { id: '', label: 'Today', icon: 'sun' },
   { id: 'learn', label: 'Learn', icon: 'map' },
   { id: 'practice', label: 'Practice', icon: 'stack' },
-  { id: 'selam', label: 'Selam', icon: 'chat' },
+  { id: 'reference', label: 'Reference', icon: 'book' },
   { id: 'you', label: 'You', icon: 'person' },
 ]
 
 const tabFor = (first = ''): string =>
-  ({ lesson: 'learn', conversations: 'learn', conversation: 'learn', reference: '', trace: 'practice' })[first] ?? first
+  ({ lesson: 'learn', conversations: 'learn', conversation: 'learn', selam: 'you', trace: 'practice' })[first] ?? first
 
 function Screen(): ComponentChildren {
   const [first = '', second, third] = route.value
@@ -41,8 +43,12 @@ export function App() {
   const active = tabFor(route.value[0])
   return (
     <div class="shell">
+      <button class="btn secondary skip" onClick={() => document.getElementById('main')?.focus()}>Skip to content</button>
       <nav class="tabs" aria-label="Main">
-        <span class="brand">Fidel <span lang="am" class="am">ፊደል</span></span>
+        <a class="brand" href={href()}>
+          <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" width="36" height="36" />
+          <span>Fidel<small>Learn Amharic</small></span>
+        </a>
         {tabs.map((t) => (
           <a key={t.id} href={href(t.id)} aria-current={active === t.id ? 'page' : undefined}>
             <Icon name={t.icon} />
@@ -50,11 +56,14 @@ export function App() {
           </a>
         ))}
       </nav>
-      <main class="screen" id="main">
+      <main class={active === '' ? 'screen home' : 'screen'} id="main" tabIndex={-1}>
         {/* Keyed by route so moving between, say, two lessons resets per-screen state. */}
-        <div key={route.value.join('/')}>
-          <Screen />
-        </div>
+        {saveFailed.value && <p class="feedback bad" role="alert">Storage failed. Export a backup before leaving this page.</p>}
+        {changingProfile.value ? <p role="status">Switching profile…</p> : (
+          <div key={JSON.stringify([owner.value, ...route.value])}>
+            <Screen />
+          </div>
+        )}
       </main>
     </div>
   )

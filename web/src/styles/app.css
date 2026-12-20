@@ -1,9 +1,20 @@
 @import './tokens.css';
+@import './today.css';
 
 .shell {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell .skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 11;
+}
+.shell .skip:not(:focus) {
+  transform: translateY(-150%);
 }
 
 main.screen {
@@ -54,12 +65,12 @@ nav.tabs svg {
 
 @media (min-width: 900px) {
   .shell {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
   }
   nav.tabs {
     position: sticky;
-    top: 0;
     inset: 0;
+    overflow-y: auto;
     height: 100dvh;
     flex-direction: column;
     justify-content: flex-start;
@@ -78,8 +89,24 @@ nav.tabs svg {
     padding: 12px 14px;
     font-size: 15px;
   }
-  nav.tabs .brand {
+  nav.tabs a.brand {
+    display: flex;
+    margin-bottom: 22px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .brand small {
     display: block;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+  nav.tabs a:hover, .list-item[href]:hover {
+    background: var(--paper-accent);
   }
   main.screen {
     padding-bottom: 48px;
@@ -88,10 +115,18 @@ nav.tabs svg {
 
 nav.tabs .brand {
   display: none;
-  padding: 0 14px 18px;
-  font-weight: 800;
-  font-size: 22px;
-  color: var(--ink);
+}
+.brand img {
+  border-radius: 10px;
+}
+@media (max-width: 380px) {
+  nav.tabs {
+    inset-inline: 4px;
+  }
+  nav.tabs a {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
 }
 
 /* Headers */
@@ -234,42 +269,7 @@ nav.tabs .brand {
   color: var(--on-accent);
 }
 
-/* Tiles and lists */
-.tile {
-  display: grid;
-  align-content: end;
-  gap: 4px;
-  min-height: 132px;
-  padding: 16px;
-  border-radius: var(--radius);
-  color: var(--on-accent);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 18px;
-}
-.tile small {
-  font-weight: 500;
-  font-size: 13px;
-}
-.tile.terracotta { background: var(--terracotta); }
-.tile.eucalyptus { background: var(--eucalyptus); }
-.tile.plum { background: var(--plum); }
-.tile.deep { background: var(--terracotta-deep); }
-.tile.gold { background: var(--gold); color: #221c16; }
-@media (prefers-color-scheme: dark) {
-  .tile.plum, .tile.deep { color: var(--on-accent); }
-}
-
-.scroll-row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 152px;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 2px 2px 8px;
-  scrollbar-width: none;
-}
-
+/* Lists */
 .list {
   display: grid;
   gap: 10px;
@@ -632,4 +632,20 @@ details.card summary {
 .match-tile {
   min-height: 72px;
   box-shadow: none;
+}
+
+.account h2, .account p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.account form {
+  gap: 8px;
+}
+.account .row {
+  flex-wrap: wrap;
+}
+.guest-transfer {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--paper-accent);
 }

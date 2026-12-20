@@ -8,9 +8,9 @@ Fidel keeps pronunciation audio as generated, reviewable assets. The app-facing 
 
 ## Files
 
-- `Fidel/Data/audio_manifest.json`: active app-facing audio rows. It must contain at most one row per `contentType` and `contentId`, because the app resolves audio by content key.
-- `Fidel/Data/audio_catalog.json`: full generated-audio catalog. It can contain multiple voices for the same content item when clips are alternates or under review.
-- `Fidel/Audio/phrases/azure/<voice>/phrase-<id>-<english-slug>.mp3`: generated phrase audio files, scoped by provider and voice.
+- `curriculum/Data/audio_manifest.json`: active app-facing audio rows. It must contain at most one row per `contentType` and `contentId`, because the app resolves audio by content key.
+- `curriculum/Data/audio_catalog.json`: full generated-audio catalog. It can contain multiple voices for the same content item when clips are alternates or under review.
+- `curriculum/Audio/phrases/azure/<voice>/phrase-<id>-<english-slug>.mp3`: generated phrase audio files, scoped by provider and voice.
 
 ## Naming
 
@@ -23,7 +23,7 @@ Audio/phrases/azure/am-ET-MekdesNeural/phrase-001-hello.mp3
 
 Do not put provider or voice variants directly under `Audio/phrases/`; those filenames collide as soon as a second voice exists.
 
-The active library is generated from `Fidel/Data/phrases.json` and skips placeholder phrase IDs `17`, `19`, and `55`. That leaves 171 clips per full voice set.
+The active library is generated from `curriculum/Data/phrases.json` and skips placeholder phrase IDs `17`, `19`, and `55`. That leaves 171 clips per full voice set.
 
 ## Catalog Fields
 

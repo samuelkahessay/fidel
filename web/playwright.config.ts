@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const baseURL = new URL(process.env.FIDEL_BASE ?? '/', 'http://localhost:4173').href
+
 /** End-to-end tests run against the production build served by `vite preview`. */
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -9,13 +11,13 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   timeout: 60_000,
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL,
     trace: 'retain-on-failure',
     serviceWorkers: 'block',
   },
   webServer: {
     command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173/app/',
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

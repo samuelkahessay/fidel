@@ -46,7 +46,7 @@ export function Pronunciation() {
       </div>
       {canRecord ? (
         <div class="card stack">
-          <p class="secondary" style={{ margin: 0 }}>Record yourself, then compare with the native recording. Nothing leaves your device.</p>
+          <p class="secondary" style={{ margin: 0 }}>Compare your recording with the generated pronunciation. Your recording stays on this device.</p>
           {recording ? (
             <button class="btn primary" onClick={stop}><Icon name="stop" /> Stop recording</button>
           ) : (

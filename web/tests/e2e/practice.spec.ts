@@ -44,7 +44,15 @@ test('Fill the Blank grades the chosen word', async ({ page }) => {
 
 test('Match Pairs: matching every pair finishes the session', async ({ page }) => {
   const data = await content(page)
-  const englishFor = new Map(data.vocabulary.map((w) => [w.amharic, w.english]))
+  // One spelling can have multiple translations. The game keeps the first
+  // pair for which neither side has already been used.
+  const englishFor = new Map<string, string>()
+  const meanings = new Set<string>()
+  for (const w of data.vocabulary) {
+    if (englishFor.has(w.amharic) || meanings.has(w.english.toLowerCase())) continue
+    englishFor.set(w.amharic, w.english)
+    meanings.add(w.english.toLowerCase())
+  }
   await openApp(page, 'practice/match')
   for (let round = 0; round < 3; round++) {
     await expect(page.getByText(`Round ${round + 1} of 3`)).toBeVisible()
@@ -52,7 +60,7 @@ test('Match Pairs: matching every pair finishes the session', async ({ page }) =
       const tile = page.locator('button.word-tile[lang="am"]:not([disabled])').first()
       const amharic = (await tile.evaluate((el) => el.firstChild?.textContent ?? '')).trim()
       await tile.click()
-      await page.locator('button.word-tile:not([lang]):not([disabled])', { hasText: englishFor.get(amharic)! }).first().click()
+      await page.getByRole('button', { name: englishFor.get(amharic)!, exact: true }).click()
     }
   }
   await expect(page.getByRole('status')).toContainText('15 pairs')
@@ -95,7 +103,7 @@ test('Speed Drill counts down and scores self-graded answers', async ({ page }) 
   await expect(page.getByRole('status')).toContainText('Final score: 20/20')
 })
 
-test('Pronunciation plays the native clip', async ({ page }) => {
+test('Pronunciation plays the generated clip', async ({ page }) => {
   await openApp(page, 'practice/pronunciation')
   const audio = page.waitForResponse((r) => r.url().includes('/audio/') && r.status() < 400)
   await page.getByRole('button', { name: 'Listen' }).click()

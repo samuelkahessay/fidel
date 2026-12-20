@@ -28,8 +28,19 @@ test('numbers and culture references render', async ({ page }) => {
   await expect(page.locator('details.card')).toHaveCount(90)
 })
 
-test('Selam points to the iOS app', async ({ page }) => {
-  await openApp(page, 'selam')
+test('Reference is a primary destination across sections', async ({ page }) => {
+  await openApp(page)
+  const link = page.getByRole('navigation').getByRole('link', { name: 'Reference' })
+  await link.click()
+  await expect(page.getByRole('gridcell')).toHaveCount(238)
+  await page.getByRole('tab', { name: 'Quick Phrases' }).click()
+  await expect(link).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByLabel('Search')).toBeVisible()
+})
+
+test('You links to the iOS tutor information', async ({ page }) => {
+  await openApp(page, 'you')
+  await page.getByRole('link', { name: 'Selam on iPhone' }).click()
   await expect(page.getByRole('link', { name: 'Get Fidel on the App Store' })).toHaveAttribute('href', /apps\.apple\.com/)
 })
 
@@ -37,8 +48,8 @@ test('changing pace updates the daily recommendation size', async ({ page }) => 
   await openApp(page, 'you')
   await page.getByRole('radio', { name: /Intense/ }).click()
   await openApp(page)
-  await expect(page.getByText('Pace: Intense')).toBeVisible()
-  await expect(page.getByText('~15 min · 12 new')).toBeVisible()
+  await expect(page.getByText('Intense pace')).toBeVisible()
+  await expect(page.getByText('~15 min')).toBeVisible()
 })
 
 test('backup export uses the iOS format and import merges it', async ({ page }) => {
@@ -51,7 +62,7 @@ test('backup export uses the iOS format and import merges it', async ({ page }) 
   expect(backup.version).toBe(1)
 
   // A backup written by the iOS app's import test fixture.
-  const fixture = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../FidelTests/Golden/backup.json'), 'utf8'))
+  const fixture = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../fixtures/backup.json'), 'utf8'))
   const tmp = path.join(test.info().outputDir, 'ios-backup.json')
   fs.mkdirSync(path.dirname(tmp), { recursive: true })
   fs.writeFileSync(tmp, JSON.stringify(fixture.cases[0].backup))

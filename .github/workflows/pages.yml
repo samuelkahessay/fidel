@@ -1,13 +1,13 @@
 name: Web
 
-# Builds the browser version from web/ (reading content straight from Fidel/)
+# Builds the browser version from web/ (reading content from curriculum/)
 # and deploys it to GitHub Pages. Pull requests run the checks without deploying.
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'Fidel/Data/**', 'Fidel/Audio/**', 'Fidel/fidel_stroke_data.json', 'Fidel/*.ttf', 'FidelTests/Golden/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'curriculum/**', 'fixtures/**', '.github/workflows/pages.yml']
   pull_request:
-    paths: ['web/**', 'Fidel/Data/**', 'Fidel/Audio/**', 'Fidel/fidel_stroke_data.json', 'Fidel/*.ttf', 'FidelTests/Golden/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'curriculum/**', 'fixtures/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -41,6 +41,9 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - name: Playwright against the production build
         run: npx playwright test
+        env:
+          VITE_FIDEL_OFFICIAL: ${{ github.repository == 'samuelkahessay/fidel' }}
+          FIDEL_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -64,6 +67,7 @@ jobs:
       - name: Build with the project-site base path
         run: npm run build
         env:
+          VITE_FIDEL_OFFICIAL: ${{ github.repository == 'samuelkahessay/fidel' }}
           FIDEL_BASE: /${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Fidel — learn Amharic in the browser. Reads content from ../Fidel/Data at build time.",
+  "description": "Fidel — learn Amharic in the browser. Reads content from ../curriculum/Data at build time.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@preact/signals": "^2.11.4",
+    "@supabase/supabase-js": "^2.120.0",
     "idb": "^8.0.4",
     "preact": "^10.29.8"
   },

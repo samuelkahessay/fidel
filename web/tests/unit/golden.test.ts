@@ -15,7 +15,7 @@ import { addXP, completeLesson, emptyProgress, markLessonStarted } from '../../s
 import { TraceEngine, recordingGlyphScale } from '../../src/logic/trace/engine'
 
 const golden = (name: string) =>
-  JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../FidelTests/Golden', `${name}.json`), 'utf8'))
+  JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../fixtures', `${name}.json`), 'utf8'))
 
 /** "yyyy-MM-ddTHH:mm" in local time, as the Swift fixture writer parses it. */
 const local = (s: string) => {
@@ -108,7 +108,7 @@ describe('backup import', () => {
 
 describe('tracing engine', () => {
   const fixture = golden('trace')
-  const strokeData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../Fidel/fidel_stroke_data.json'), 'utf8')).characters
+  const strokeData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../curriculum/fidel_stroke_data.json'), 'utf8')).characters
   const rounded = (v: unknown): unknown =>
     typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : Array.isArray(v) ? v.map(rounded) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, rounded(x)])) : v
 

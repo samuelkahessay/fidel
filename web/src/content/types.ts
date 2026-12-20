@@ -1,4 +1,4 @@
-// Shapes of the JSON in Fidel/Data. Field names match the Swift Codable models.
+// Shapes of the JSON in curriculum/Data. Field names match the Swift Codable models.
 
 export interface FidelCharacter {
   character: string

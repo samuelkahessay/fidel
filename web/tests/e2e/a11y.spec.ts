@@ -2,22 +2,22 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const routes = [
-  ['landing', '/'],
-  ['today', '/app/#/'],
-  ['learn', '/app/#/learn'],
-  ['lesson', '/app/#/lesson/1'],
-  ['conversation', '/app/#/conversation/1'],
-  ['practice', '/app/#/practice'],
-  ['flashcards', '/app/#/practice/flashcards'],
-  ['quiz', '/app/#/practice/quiz'],
-  ['match', '/app/#/practice/match'],
-  ['word order', '/app/#/practice/word-order'],
-  ['tracing', '/app/#/practice/tracing/0-1'],
-  ['reading', '/app/#/practice/reading'],
-  ['fidel chart', '/app/#/reference/fidel'],
-  ['phrases', '/app/#/reference/phrases'],
-  ['selam', '/app/#/selam'],
-  ['you', '/app/#/you'],
+  ['about', './about/'],
+  ['today', './#/'],
+  ['learn', './#/learn'],
+  ['lesson', './#/lesson/1'],
+  ['conversation', './#/conversation/1'],
+  ['practice', './#/practice'],
+  ['flashcards', './#/practice/flashcards'],
+  ['quiz', './#/practice/quiz'],
+  ['match', './#/practice/match'],
+  ['word order', './#/practice/word-order'],
+  ['tracing', './#/practice/tracing/0-1'],
+  ['reading', './#/practice/reading'],
+  ['fidel chart', './#/reference/fidel'],
+  ['phrases', './#/reference/phrases'],
+  ['selam', './#/selam'],
+  ['you', './#/you'],
 ] as const
 
 for (const [name, url] of routes) {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'preact/hooks'
 import { wordId } from '../../content/types'
+import { accountsEnabled } from '../account'
 import { wordClip } from '../audio'
 import { href } from '../router'
-import { actions, progress, requireContent } from '../store'
+import { actions, owner, progress, requireContent } from '../store'
 import { Amharic, Empty, PlayButton, TopBar } from '../ui'
 
 const sections = ['Patterns', 'Vocabulary', 'Phrases', 'Culture'] as const
@@ -77,7 +78,10 @@ export function LessonDetail({ id }: { id: number }) {
       </div>
 
       {done ? (
-        <div class="feedback good" role="status">Lesson complete! You earned 25 XP.</div>
+        <>
+          <div class="feedback good" role="status">Lesson complete!</div>
+          {accountsEnabled && !owner.value && <a class="btn primary" href={href('you')}>Save your progress</a>}
+        </>
       ) : (
         <button class="btn primary block" onClick={() => { actions.completeLesson(lesson.id); setDone(true) }}>
           {completed ? 'Complete again' : 'Complete lesson'}

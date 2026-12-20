@@ -1,11 +1,11 @@
 # Web ↔ iOS parity
 
-The web version of Fidel runs in the browser with no install or build. It reads the same `Fidel/Data` content as the iOS app. This table records which app features it carries over and why. **Include** means the same behaviour. **Adapt** means the same learning goal with a browser-appropriate mechanism. **Exclude** means not on the web.
+Fidel opens directly in the browser. Web and iOS share the curriculum in `curriculum/Data`, the pronunciation library, stroke recordings and learning-rule fixtures. This table describes their overlap. **Include** means shared behaviour. **Adapt** means a browser-specific approach. **Exclude** means the feature is available only on iOS.
 
 | Area | Feature | Web | Reason |
 |---|---|---|---|
-| **Shell** | Five-tab navigation (Today, Learn, Practice, Selam, You) | Adapt | Same four learning tabs. Selam depends on the decision below. A bottom tab bar on phones and a side rail on desktop. |
-| **Today** | Recommended next session (`NextStepPlanner`), daily goal ring, quick paths, phrase of the day | Include | Pure logic over progress and content. |
+| **Shell** | Navigation | Adapt | Today, Learn, Practice, Reference and You. Phones use a bottom bar and desktop uses a side rail. The root opens Today. The product overview lives at `about/`. |
+| **Today** | Recommended next session (`NextStepPlanner`), daily goal ring, quick practice, phrase of the day | Adapt | The same recommendation rules drive a responsive home screen with direct lesson, review and practice links. |
 | **Learn** | Open learning path: 8 lessons in four themed sections, recommended-next hero, mastery rings (New → Mastered) | Include | Pure logic (`CurriculumService`, mastery tiers). |
 | | Lesson detail: patterns, vocabulary, phrases, culture tabs; "Complete" credits XP and Fidel characters | Include | Same content and crediting rules. |
 | | Conversations: line-by-line dialogue, Amharic / transliteration / English, role-play, audio per line | Include | 261 conversation-line clips are bundled. |
@@ -26,7 +26,7 @@ The web version of Fidel runs in the browser with no install or build. It reads 
 | | Cultural notes (90) | Include | |
 | **Audio** | Bundled Azure pronunciation clips (3,320) | Include | Served from the same files. Delivery strategy is decided by measurement in Part C. |
 | | System text-to-speech fallback for text without a clip | Exclude | Browser voices for `am-ET` are rare and poor, so text without a clip just has no play button. |
-| **Selam** | On-device AI tutor (Apple Foundation Models) | Exclude | Can't run in a browser. The tab becomes a card explaining the tutor runs privately on Apple devices, with an App Store link (decided 2026-11-22). |
+| **Selam** | On-device AI tutor (Apple Foundation Models) | Exclude | Apple Foundation Models is unavailable in the browser. You → Selam on iPhone explains the iOS tutor. Existing `#/selam` links still work. |
 | **You** | XP, levels, streaks with weekly freezes, achievements | Include | Same `UserProgress` rules (`checkStreak`, freeze grants). |
 | | Daily goal tier (Casual / Regular / Serious / Intense) | Include | |
 | | Backup export and import (JSON) | Include | Same file format as `ProgressExportService`, so a web backup imports on iOS and the reverse. Checked with round-trip tests (Part E). |
@@ -39,7 +39,7 @@ The web version of Fidel runs in the browser with no install or build. It reads 
 
 ## Selam on the web: options considered
 
-1. **Point people to the iOS app (chosen).** The Selam tab is replaced by a short card explaining that the tutor runs privately on Apple devices, with an App Store link. No AI on the web, no keys, nothing to maintain.
+1. **Point people to the iOS app (chosen).** A short explanation under You links to the App Store. No AI on the web, no keys, nothing to maintain.
 2. **"Ask Fidel" lookup without AI.** Expose the same curriculum search Selam's tools use (words, grammar patterns, Fidel rows) as a smart search box. It's deterministic, works offline, and costs nothing, but it isn't a conversation.
 3. **Chrome's built-in model (Prompt API, Gemini Nano)** with the same lookup tools. It's on-device and free, but works only in desktop Chrome with the feature available. Its Amharic support is untested, so it would need the same "quote only from tools" rule. It's experimental and could change under us.
 4. **Bring your own API key** for a cloud model. This works everywhere, but it brings back the key handling that open-sourcing just removed, and it sends learner text to a third party.

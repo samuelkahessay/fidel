@@ -27,8 +27,18 @@ Secrets.xcconfig
 
 # Generated or archived local artifacts
 .asc/
-fidel_stroke_data.json
+/fidel_stroke_data.json
 fidel drawing artifacts and passes/
 
 # App Store marketing screenshots — regenerated from the simulator per UI change
 AppStore/
+.vercel
+.env*
+
+# Local operating instructions and private project work
+/AGENTS.md
+/CLAUDE.md
+/reports/
+/research_notes/
+/tools/growth/
+/tools/video_review.*

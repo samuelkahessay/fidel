@@ -1,0 +1,244 @@
+.shell main.home {
+  max-width: 1060px;
+  padding-inline: clamp(16px, 4vw, 52px);
+  padding-top: clamp(20px, 4vw, 44px);
+}
+.today {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+.today h1, .today h2, .today p {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.today h1 {
+  font-size: clamp(30px, 4vw, 38px);
+}
+.today h2 {
+  font-size: clamp(19px, 2vw, 22px);
+}
+.today header [lang='am'] {
+  font-size: 24px;
+  color: var(--terracotta-deep);
+}
+.today .mobile-brand {
+  display: none;
+}
+.streak, .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--terracotta-deep);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.streak {
+  padding: 8px 12px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--gold) 16%, var(--card));
+}
+.streak .icon {
+  fill: var(--terracotta);
+  stroke: var(--terracotta);
+}
+.more:hover {
+  text-decoration: underline;
+}
+.more .icon {
+  width: 16px;
+}
+.daily-lesson {
+  background: url('/highlands.svg') right bottom / 62% auto no-repeat, linear-gradient(115deg, #fbe9c8, #f8d89c);
+  border: 1px solid #87450825;
+  border-radius: 24px;
+  padding: clamp(24px, 3.4vw, 40px);
+  color: #352116;
+}
+.daily-lesson > div {
+  max-width: 53%;
+}
+.daily-lesson .kicker {
+  color: #873e27;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.daily-lesson h2 {
+  font-size: clamp(29px, 3.1vw, 40px);
+  line-height: 1.1;
+  margin: 12px 0;
+  text-wrap: balance;
+}
+.daily-lesson h2 + p {
+  max-width: 37ch;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+.daily-lesson .row {
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.daily-lesson .btn.primary {
+  border-radius: 14px;
+  background: #a74021;
+  color: #fffdf6;
+}
+.daily-lesson .btn:hover {
+  background: #873e27;
+}
+.shortcuts, .daily-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.shortcuts {
+  margin-top: 16px;
+}
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.shortcuts a:hover {
+  transform: translateY(-2px);
+  border-color: var(--terracotta);
+}
+.shortcuts .letter {
+  font-size: 26px;
+  color: #8c3d23;
+  background: #f9e0d4;
+}
+.shortcuts .stack {
+  color: #345f47;
+  background: #dcecdf;
+}
+.shortcuts .pen {
+  color: #875a0b;
+  background: #ffedc0;
+}
+.shortcuts .chat {
+  color: #694473;
+  background: #eee2f3;
+}
+.daily-cards {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.daily-cards .card {
+  padding: 18px 24px 24px;
+  box-shadow: none;
+}
+.daily-cards .spread {
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+.daily-cards .row {
+  gap: 20px;
+  margin-top: 22px;
+  font-size: 18px;
+}
+.daily-cards .secondary {
+  font-size: 16px;
+}
+.daily-cards .card > .more {
+  margin-top: 16px;
+}
+.today footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+@media (prefers-color-scheme: dark) {
+  .streak {
+    color: var(--ink);
+  }
+  .daily-lesson {
+    background-color: #332115;
+    background-blend-mode: normal, multiply;
+    color: var(--ink);
+  }
+  .daily-lesson .kicker {
+    color: var(--terracotta-deep);
+  }
+}
+@media (max-width: 1180px) {
+  .shortcuts a {
+    flex-direction: column;
+    font-size: 15px;
+    gap: 8px;
+    padding: 14px 4px;
+  }
+  .daily-cards .card {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 899px) {
+  .today .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-bottom: 10px;
+  }
+  .mobile-brand img {
+    border-radius: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .daily-lesson {
+    background-size: min(92%, 380px) auto, cover;
+    padding: 22px 20px min(44vw, 188px);
+  }
+  .daily-lesson > div {
+    max-width: none;
+  }
+  .daily-lesson .row {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .daily-lesson .btn.primary {
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+  .shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .shortcuts a {
+    flex-direction: row;
+    padding: 12px 8px;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+  .shortcuts .mode-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .daily-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .shortcuts a {
+    flex-direction: column;
+  }
+}
