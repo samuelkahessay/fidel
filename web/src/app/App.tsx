@@ -9,6 +9,7 @@ import { LessonDetail } from './screens/LessonDetail'
 import { ConversationDetail, Conversations } from './screens/Conversations'
 import { Practice, PracticeMode } from './screens/Practice'
 import { Reference } from './screens/Reference'
+import { SceneDetail, Scenes } from './screens/Scenes'
 import { Selam } from './screens/Selam'
 import { You } from './screens/You'
 
@@ -21,7 +22,7 @@ const tabs = [
 ]
 
 const tabFor = (first = ''): string =>
-  ({ lesson: 'learn', conversations: 'learn', conversation: 'learn', selam: 'you', trace: 'practice' })[first] ?? first
+  ({ lesson: 'learn', conversations: 'learn', conversation: 'learn', scenes: 'learn', scene: 'learn', selam: 'you', trace: 'practice' })[first] ?? first
 
 function Screen(): ComponentChildren {
   const [first = '', second, third] = route.value
@@ -31,6 +32,8 @@ function Screen(): ComponentChildren {
     case 'lesson': return <LessonDetail id={Number(second)} />
     case 'conversations': return <Conversations />
     case 'conversation': return <ConversationDetail id={Number(second)} />
+    case 'scenes': return <Scenes />
+    case 'scene': return <SceneDetail id={second ?? ''} />
     case 'practice': return second ? <PracticeMode mode={second} arg={third} /> : <Practice />
     case 'reference': return <Reference tab={second} />
     case 'selam': return <Selam />

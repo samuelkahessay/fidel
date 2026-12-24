@@ -3,10 +3,12 @@
 import { signal } from '@preact/signals'
 import { content } from './store'
 
-export type AudioKind = 'phrase' | 'vocabulary' | 'conversationLine' | 'fidelCharacter'
+export type AudioKind = 'phrase' | 'vocabulary' | 'conversationLine' | 'fidelCharacter' | 'sceneLine'
 
 export const playing = signal<string | null>(null)
 let current: HTMLAudioElement | null = null
+/** Counts play and stop calls, so a clip that finishes loading late never talks over a newer one. */
+let turn = 0
 
 export function clipPath(kind: AudioKind, id: string): string | null {
   return content.value?.audio[`${kind}:${id}`] ?? null
@@ -40,32 +42,41 @@ function clipUrl(path: string): Promise<string> {
   return blobs.get(path)!
 }
 
-export async function play(path: string | null, key = path ?? ''): Promise<void> {
-  if (!path) return
+export function stop() {
+  turn++
   current?.pause()
+  current = null
+  playing.value = null
+}
+
+export async function play(path: string | null, key = path ?? '', rate = 1): Promise<void> {
+  if (!path) return
+  stop()
+  const mine = turn
   playing.value = key
   let src: string
   try {
     src = await clipUrl(path)
   } catch {
     blobs.delete(path)
-    playing.value = null
+    if (mine === turn) playing.value = null
     return
   }
+  if (mine !== turn) return
   const audio = new Audio(src)
+  audio.playbackRate = rate
   current = audio
-  playing.value = key
   audio.onended = audio.onerror = () => {
     if (current === audio) playing.value = null
   }
   try {
     await audio.play()
   } catch {
-    playing.value = null
+    if (current === audio) playing.value = null
   }
 }
 
-export const playContent = (kind: AudioKind, id: string) => play(clipPath(kind, id), `${kind}:${id}`)
+export const playContent = (kind: AudioKind, id: string, rate = 1) => play(clipPath(kind, id), `${kind}:${id}`, rate)
 
 /** Downloads every clip into the service worker cache for full offline use. */
 export async function downloadAllAudio(onProgress: (done: number, total: number) => void): Promise<void> {

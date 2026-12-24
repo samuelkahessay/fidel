@@ -11,7 +11,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "scene-posters": "node scripts/scene-posters.mjs"
   },
   "dependencies": {
     "@preact/signals": "^2.11.4",

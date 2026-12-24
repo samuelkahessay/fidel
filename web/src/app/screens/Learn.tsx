@@ -3,6 +3,7 @@ import { recommend } from '../../logic/planner'
 import { href } from '../router'
 import { dueVocabulary, learnedItemIds, progress, recognizedCharIds, requireContent, settings } from '../store'
 import { Icon, Ring, ScreenHeader } from '../ui'
+import { SceneStrip } from './Scenes'
 
 export function Learn() {
   const content = requireContent()
@@ -23,6 +24,8 @@ export function Learn() {
         </div>
         <a class="btn pill" href={heroHref}>Start <Icon name="chevron" /></a>
       </section>
+
+      <SceneStrip />
 
       {pathSections.map((section) => (
         <section key={section.id} aria-labelledby={`section-${section.id}`}>

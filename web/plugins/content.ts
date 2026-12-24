@@ -7,11 +7,13 @@
  *   content.json       all learner content plus an audio lookup map
  *   audio/**           the MP3s referenced by audio_manifest.json
  *   strokes/<id>.json  per-character stroke data, rounded to 4 dp
+ *   scenes/<id>.*      animated scene artwork (SVG) and its still poster (WebP)
  *   fonts/*.woff2      Noto Sans Ethiopic from the bundled TTF, subset to the glyphs in use
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Plugin, ViteDevServer } from 'vite'
+import type { Scene } from '../src/content/types'
 
 const appRoot = path.resolve(__dirname, '../../curriculum')
 const dataDir = path.join(appRoot, 'Data')
@@ -20,16 +22,28 @@ const traceFixture = path.resolve(__dirname, '../../fixtures/trace.json')
 
 const readJSON = (file: string) => JSON.parse(fs.readFileSync(path.join(dataDir, `${file}.json`), 'utf8'))
 
+const scenesDir = path.join(appRoot, 'Scenes')
+
 interface ManifestEntry {
   contentType: string
   contentId: string
   file: string
 }
 
+/** curriculum/Data/scenes.json. `clip` names a file under curriculum, and is absent when a line has no usable clip. */
+type SourceScene = Omit<Scene, 'lines'> & { lines: (Scene['lines'][number] & { clip?: string })[] }
+
 export function buildContent() {
   const manifest: ManifestEntry[] = readJSON('audio_manifest')
   const audio: Record<string, string> = {}
   for (const entry of manifest) audio[`${entry.contentType}:${entry.contentId}`] = entry.file.replace(/^Audio\//, '')
+  const scenes = (readJSON('scenes') as SourceScene[]).map((scene) => ({
+    ...scene,
+    lines: scene.lines.map(({ clip, ...line }) => {
+      if (clip) audio[`sceneLine:${scene.id}-${line.lineNum}`] = clip.replace(/^Audio\//, '')
+      return line
+    }),
+  }))
   return {
     fidelChart: readJSON('fidel_chart'),
     patterns: readJSON('patterns'),
@@ -40,6 +54,7 @@ export function buildContent() {
     readingPassages: readJSON('reading_passages'),
     sentenceExercises: readJSON('sentence_exercises'),
     numbers: readJSON('numbers'),
+    scenes,
     audio,
     glyphStrokeWidths: JSON.parse(fs.readFileSync(traceFixture, 'utf8')).glyphStrokeWidths as Record<string, number>,
   }
@@ -89,11 +104,14 @@ const fonts: Record<string, string> = {
   'fonts/NotoSansEthiopic.woff2': 'NotoSansEthiopic-Regular.ttf',
 }
 
-const contentType = (file: string) =>
-  file.endsWith('.mp3') ? 'audio/mpeg' : file.endsWith('.woff2') ? 'font/woff2' : 'application/json'
+const contentTypes: Record<string, string> = {
+  '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp',
+}
+const contentType = (file: string) => contentTypes[path.extname(file)] ?? 'application/json'
 
 export function fidelContent(): Plugin {
   let outDir = 'dist'
+  let building = false
   let strokes: Map<string, string> | undefined
   const fontCache = new Map<string, Buffer>()
 
@@ -101,6 +119,7 @@ export function fidelContent(): Plugin {
     name: 'fidel-content',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir)
+      building = config.command === 'build'
     },
     configureServer(server: ViteDevServer) {
       server.middlewares.use(async (req, res, next) => {
@@ -113,6 +132,12 @@ export function fidelContent(): Plugin {
           if (url.startsWith('/audio/')) {
             const file = path.join(appRoot, 'Audio', url.slice('/audio/'.length))
             if (!file.startsWith(path.join(appRoot, 'Audio')) || !fs.existsSync(file)) return next()
+            res.setHeader('Content-Type', contentType(file))
+            return fs.createReadStream(file).pipe(res)
+          }
+          if (url.startsWith('/scenes/')) {
+            const file = path.join(scenesDir, path.basename(url))
+            if (!fs.existsSync(file)) return next()
             res.setHeader('Content-Type', contentType(file))
             return fs.createReadStream(file).pipe(res)
           }
@@ -135,16 +160,20 @@ export function fidelContent(): Plugin {
         next()
       })
     },
-    // Precached by the service worker, so emitted into the bundle itself.
+    // Emitted into the bundle itself. The service worker precaches all of it except the posters.
     async generateBundle() {
+      for (const file of fs.readdirSync(scenesDir)) {
+        this.emitFile({ type: 'asset', fileName: `scenes/${file}`, source: fs.readFileSync(path.join(scenesDir, file)) })
+      }
       this.emitFile({ type: 'asset', fileName: 'content.json', source: JSON.stringify(buildContent()) })
       for (const [target, ttf] of Object.entries(fonts)) {
         this.emitFile({ type: 'asset', fileName: target, source: await woff2(ttf) })
       }
     },
     // Cached on first use at runtime (see vite.config.ts), so copied after bundling.
+    // The dev server also calls this when it restarts, which must not touch the output of a build.
     async closeBundle() {
-      if (!fs.existsSync(outDir)) return
+      if (!building || !fs.existsSync(outDir)) return
       const content = buildContent()
       for (const file of new Set(Object.values(content.audio))) {
         const target = path.join(outDir, 'audio', file)
