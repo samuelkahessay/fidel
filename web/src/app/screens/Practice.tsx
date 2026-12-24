@@ -4,6 +4,7 @@ import { Empty, Icon, ScreenHeader } from '../ui'
 import { Cloze } from './practice/Cloze'
 import { Flashcards } from './practice/Flashcards'
 import { Grammar } from './practice/Grammar'
+import { Listening } from './practice/Listening'
 import { MatchPairs } from './practice/MatchPairs'
 import { Pronunciation } from './practice/Pronunciation'
 import { Quiz } from './practice/Quiz'
@@ -13,11 +14,12 @@ import { SpeedDrill } from './practice/SpeedDrill'
 import { Tracing } from './practice/Tracing'
 import { WordOrder } from './practice/WordOrder'
 
-/** PracticeMode in Fidel/Models/Models.swift, in the same order. */
+/** PracticeMode in Fidel/Models/Models.swift, in the same order, plus the web-only Listening. */
 const modes = [
   { id: 'flashcards', title: 'Flashcards', detail: 'Review vocabulary with spaced repetition', icon: 'stack', tint: 'var(--terracotta-deep)' },
   { id: 'quiz', title: 'Quiz', detail: 'Test your knowledge with multiple choice', icon: 'hint', tint: 'var(--plum)' },
   { id: 'pronunciation', title: 'Pronunciation', detail: 'Listen and practice speaking', icon: 'mic', tint: 'var(--eucalyptus)' },
+  { id: 'listening', title: 'Listening', detail: 'Hear a word or phrase and choose its meaning', icon: 'speaker', tint: 'var(--plum)' },
   { id: 'sentence-builder', title: 'Sentence Builder', detail: 'Build sentences using patterns', icon: 'book', tint: 'var(--gold)' },
   { id: 'word-order', title: 'Word Order', detail: 'Tap word tiles into the right order to translate', icon: 'refresh', tint: 'var(--eucalyptus)' },
   { id: 'cloze', title: 'Fill the Blank', detail: 'Fill in the missing word in a sentence', icon: 'check', tint: 'var(--terracotta)' },
@@ -70,6 +72,7 @@ export function PracticeMode({ mode, arg }: { mode: string; arg?: string }) {
     case 'flashcards': return <Flashcards />
     case 'quiz': return <Quiz />
     case 'pronunciation': return <Pronunciation />
+    case 'listening': return <Listening />
     case 'sentence-builder': return <SentenceBuilder />
     case 'word-order': return <WordOrder />
     case 'cloze': return <Cloze />

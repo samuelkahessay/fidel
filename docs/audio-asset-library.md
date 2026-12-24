@@ -10,6 +10,7 @@ Fidel keeps pronunciation audio as generated, reviewable assets. The app-facing 
 
 - `curriculum/Data/audio_manifest.json`: active app-facing audio rows. It must contain at most one row per `contentType` and `contentId`, because the app resolves audio by content key.
 - `curriculum/Data/audio_catalog.json`: full generated-audio catalog. It can contain multiple voices for the same content item when clips are alternates or under review.
+- `curriculum/Data/scenes.json`: scene lines name their clip directly in `clip`, either a manifest clip with the same text or one under `curriculum/Audio/scenes/`. Scene clips stay out of the manifest because the iOS app rejects content types it doesn't know.
 - `curriculum/Audio/phrases/azure/<voice>/phrase-<id>-<english-slug>.mp3`: generated phrase audio files, scoped by provider and voice.
 
 ## Naming

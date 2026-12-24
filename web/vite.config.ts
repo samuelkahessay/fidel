@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config'
 import preact from '@preact/preset-vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fidelContent } from './plugins/content'
+import { fidelGuide, guides } from './plugins/guide'
 
 // GitHub Pages serves a project site from /<repo>/; CI sets FIDEL_BASE=/fidel/.
 const base = process.env.FIDEL_BASE ?? '/'
@@ -25,6 +26,7 @@ export default defineConfig({
     },
     preact(),
     fidelContent(),
+    fidelGuide(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
@@ -48,7 +50,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,json,woff2,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,json,woff2,svg,png,webmanifest}', 'scenes/*.webp'],
         globIgnores: ['strokes/**', 'audio/**', 'screenshots/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: null,
@@ -59,7 +61,7 @@ export default defineConfig({
             options: { cacheName: 'fidel-audio', rangeRequests: true, expiration: { maxEntries: 4000 } },
           },
           {
-            urlPattern: ({ url }) => url.pathname.includes('/strokes/') || url.pathname.includes('/screenshots/'),
+            urlPattern: ({ url }) => /\/(strokes|screenshots)\//.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'fidel-assets', expiration: { maxEntries: 600 } },
           },
@@ -75,6 +77,8 @@ export default defineConfig({
         privacy: path.resolve(__dirname, 'privacy/index.html'),
         about: path.resolve(__dirname, 'about/index.html'),
         legacy: path.resolve(__dirname, 'app/index.html'),
+        notFound: path.resolve(__dirname, '404.html'),
+        ...Object.fromEntries(guides.map((g) => [`guide-${g}`, path.resolve(__dirname, `guide/${g}/index.html`)])),
       },
     },
   },

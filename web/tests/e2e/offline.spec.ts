@@ -26,6 +26,13 @@ test('the app works offline after the first visit, including audio already heard
     return response.ok
   })
   expect(played).toBe(true)
+  await page.goto('./#/scenes')
+  const stills = page.locator('.scene-card img')
+  await expect(stills).toHaveCount(20)
+  await stills.evaluateAll((all) => Promise.all((all as HTMLImageElement[]).map((img) => { img.loading = 'eager'; return img.decode() })))
+  await page.goto('./#/scene/missing-key')
+  await page.reload()
+  await expect(page.locator('.scene-stage svg')).toBeVisible()
   await page.goto('./app/')
   await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible()
   await page.reload()

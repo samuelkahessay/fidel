@@ -161,6 +161,43 @@ h1 {
   color: var(--ink-secondary);
 }
 
+.scene-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+@media (min-width: 760px) {
+  .scene-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.scene-row a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.scene-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.guide-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  color: var(--ink-secondary);
+}
+.guide-links a {
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+}
+
 .facts {
   list-style: none;
   padding: 0;

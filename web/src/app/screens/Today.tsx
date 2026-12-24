@@ -4,6 +4,7 @@ import { accountsEnabled, syncState } from '../account'
 import { href } from '../router'
 import { dueVocabulary, owner, progress, requireContent, settings } from '../store'
 import { Amharic, Icon, PlayButton, Ring } from '../ui'
+import { SceneStrip } from './Scenes'
 
 const shortcuts = [
   { label: 'Fidel chart', icon: 'letter', url: href('reference', 'fidel') },
@@ -70,6 +71,8 @@ export function Today() {
           ))}
         </div>
       </section>
+
+      <SceneStrip from={dayIndex} />
 
       <div class="daily-cards">
         <section class="card">

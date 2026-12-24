@@ -1,0 +1,870 @@
+[
+  {
+    "id": "coffee",
+    "title": "A cup of coffee",
+    "group": "Out and about",
+    "keyword": "ቡና",
+    "poster": 2.4,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "አንድ ቡና እፈልጋለሁ።",
+        "transliteration": "and buna ifaligalahu.",
+        "english": "I’d like a coffee.",
+        "start": 0.1,
+        "end": 3.2,
+        "clip": "Audio/conversations/azure/am-ET-AmehaNeural/conv-03-03.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "አመሰግናለሁ።",
+        "transliteration": "ameseginalehu.",
+        "english": "Thank you.",
+        "start": 9.4,
+        "end": 12.6,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-012-thank-you.mp3"
+      }
+    ]
+  },
+  {
+    "id": "how-much",
+    "title": "How much is this?",
+    "group": "Out and about",
+    "keyword": "ብር",
+    "poster": 4.4,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ይህ ምን ያህል ነው?",
+        "transliteration": "yih min yahil naw?",
+        "english": "How much is this?",
+        "start": 0.1,
+        "end": 2.28,
+        "clip": "Audio/scenes/chatterbox/how-much-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ሃምሳ ብር ነው።",
+        "transliteration": "hamsa birr naw.",
+        "english": "It’s fifty birr.",
+        "start": 2.3,
+        "end": 4.3,
+        "clip": "Audio/scenes/chatterbox/how-much-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ምን ያህል ርቀት ነው?",
+        "transliteration": "min yahil riket naw?",
+        "english": "How far is it?",
+        "start": 5.3,
+        "end": 7.24,
+        "clip": "Audio/conversations/azure/am-ET-AmehaNeural/conv-04-05.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "አንድ ኪሎ ሜትር ያህል።",
+        "transliteration": "and kilo meter yahil.",
+        "english": "About a kilometer.",
+        "start": 7.26,
+        "end": 9.85,
+        "clip": "Audio/scenes/chatterbox/how-much-4.mp3"
+      },
+      {
+        "lineNum": 5,
+        "amharic": "በጣም አመሰግናለሁ።",
+        "transliteration": "batam ameseginalehu.",
+        "english": "Thank you very much.",
+        "start": 9.87,
+        "end": 12.2,
+        "clip": "Audio/conversations/azure/am-ET-AmehaNeural/conv-04-07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "fresh-bread",
+    "title": "Fresh bread",
+    "group": "Out and about",
+    "keyword": "ዳቦ",
+    "poster": 9,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ትኩስ ዳቦ አለ?",
+        "transliteration": "tikus dabo alla?",
+        "english": "Do you have fresh bread?",
+        "start": 0.1,
+        "end": 2.74,
+        "clip": "Audio/scenes/chatterbox/fresh-bread-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ገና አልወጣም።",
+        "transliteration": "gena alwatam.",
+        "english": "It’s not out yet.",
+        "start": 2.77,
+        "end": 5.27,
+        "clip": "Audio/scenes/chatterbox/fresh-bread-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "መቼ ነው የሚወጣው?",
+        "transliteration": "macha naw yamiwataw?",
+        "english": "When will it be ready?",
+        "start": 5.3,
+        "end": 7.8,
+        "clip": "Audio/scenes/chatterbox/fresh-bread-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ከአምስት ደቂቃ በኋላ።",
+        "transliteration": "ka-amist dakika bahuwala.",
+        "english": "In five minutes.",
+        "start": 7.83,
+        "end": 10.33,
+        "clip": "Audio/scenes/chatterbox/fresh-bread-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "blue-shirt",
+    "title": "The blue shirt",
+    "group": "Out and about",
+    "keyword": "ሸሚዝ",
+    "poster": 2,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ይህ ሸሚዝ ትንሽ ነው።",
+        "transliteration": "yih shemiz tinish naw.",
+        "english": "This shirt is small.",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/blue-shirt-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ትልቅ ይፈልጋሉ?",
+        "transliteration": "tilik yifeligalu?",
+        "english": "Would you like a large one?",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/blue-shirt-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "አዎ፣ በዚሁ ቀለም።",
+        "transliteration": "awo, bazihu kalam.",
+        "english": "Yes, in this same color.",
+        "start": 5.21,
+        "end": 7.71,
+        "clip": "Audio/scenes/chatterbox/blue-shirt-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ይሄን ይሞክሩት።",
+        "transliteration": "yihen yimokirut.",
+        "english": "Try this one.",
+        "start": 7.74,
+        "end": 10.24
+      }
+    ]
+  },
+  {
+    "id": "window-seat",
+    "title": "The window seat",
+    "group": "Out and about",
+    "keyword": "ወንበር",
+    "poster": 2,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ይህ ወንበር ነፃ ነው?",
+        "transliteration": "yih wanbar natsa naw?",
+        "english": "Is this seat free?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/window-seat-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ይህ ወንበር ተይዟል።",
+        "transliteration": "yih wanbar tayizwal.",
+        "english": "This seat is taken.",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/window-seat-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ከመስኮቱ አጠገብስ?",
+        "transliteration": "kamaskotu atagabiss?",
+        "english": "How about by the window?",
+        "start": 5.21,
+        "end": 7.71,
+        "clip": "Audio/scenes/chatterbox/window-seat-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "እዚያ መቀመጥ ይችላሉ።",
+        "transliteration": "izziya makamat yichilalu.",
+        "english": "You can sit there.",
+        "start": 7.74,
+        "end": 10.24,
+        "clip": "Audio/scenes/chatterbox/window-seat-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "cinema",
+    "title": "Two tickets",
+    "group": "Out and about",
+    "keyword": "ትኬት",
+    "poster": 5,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ስንት ትኬት ይፈልጋሉ?",
+        "transliteration": "sint tiket yifeligalu?",
+        "english": "How many tickets would you like?",
+        "start": 0.1,
+        "end": 2.82,
+        "clip": "Audio/scenes/chatterbox/cinema-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ሁለት ትኬት እፈልጋለሁ።",
+        "transliteration": "hulat tiket ifaligalahu.",
+        "english": "I’d like two tickets.",
+        "start": 2.85,
+        "end": 5.65,
+        "clip": "Audio/scenes/chatterbox/cinema-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ከፊት ወይስ ከኋላ?",
+        "transliteration": "kafit wayiss kahuala?",
+        "english": "In front or in back?",
+        "start": 5.68,
+        "end": 8.18,
+        "clip": "Audio/scenes/chatterbox/cinema-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ከኋላ ይሻላል።",
+        "transliteration": "kahuala yishalal.",
+        "english": "The back would be better.",
+        "start": 8.21,
+        "end": 10.71,
+        "clip": "Audio/scenes/chatterbox/cinema-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "missing-key",
+    "title": "The missing key",
+    "group": "At home",
+    "keyword": "ቁልፍ",
+    "poster": 11,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ቁልፉ የት ነው?",
+        "transliteration": "kulfu yat naw?",
+        "english": "Where’s the key?",
+        "start": 0.1,
+        "end": 2.65
+      },
+      {
+        "lineNum": 2,
+        "amharic": "በጠረጴዛው ላይ ነው።",
+        "transliteration": "batarapezaw lay naw.",
+        "english": "It’s on the table.",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/missing-key-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "እዚህ የለም።",
+        "transliteration": "izzih yallam.",
+        "english": "It’s not here.",
+        "start": 5.21,
+        "end": 7.87,
+        "clip": "Audio/scenes/chatterbox/missing-key-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ከመጽሐፉ ስር እይ።",
+        "transliteration": "kamashafu sir iy.",
+        "english": "Look under the book.",
+        "start": 7.9,
+        "end": 10.4,
+        "clip": "Audio/scenes/chatterbox/missing-key-4.mp3"
+      },
+      {
+        "lineNum": 5,
+        "amharic": "አሁን አገኘሁት።",
+        "transliteration": "ahun aganyahut.",
+        "english": "Now I’ve found it.",
+        "start": 10.43,
+        "end": 12.93,
+        "clip": "Audio/scenes/chatterbox/missing-key-5.mp3"
+      }
+    ]
+  },
+  {
+    "id": "ginger-tea",
+    "title": "Ginger tea",
+    "group": "At home",
+    "keyword": "ሻይ",
+    "poster": 7,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ሻይ ላፍላ?",
+        "transliteration": "shay lafla?",
+        "english": "Shall I make tea?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/ginger-tea-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ዝንጅብል አለን?",
+        "transliteration": "zinjibil allan?",
+        "english": "Do we have ginger?",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/ginger-tea-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "አዎ፣ ሎሚም አለ።",
+        "transliteration": "awo, lomimm alla.",
+        "english": "Yes, and lemon too.",
+        "start": 5.21,
+        "end": 7.71,
+        "clip": "Audio/scenes/chatterbox/ginger-tea-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "እንግዲያውስ ሁለቱንም ጨምሪ።",
+        "transliteration": "ingidiyawiss hulatunimm chammiri.",
+        "english": "Then add both.",
+        "start": 7.74,
+        "end": 10.24,
+        "clip": "Audio/scenes/chatterbox/ginger-tea-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "soup",
+    "title": "A little more salt",
+    "group": "At home",
+    "keyword": "ሾርባ",
+    "poster": 2,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ሾርባው እንዴት ነው?",
+        "transliteration": "shorbaw indet naw?",
+        "english": "How’s the soup?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/soup-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ትንሽ ጨው ያንሰዋል።",
+        "transliteration": "tinish chaw yansawal.",
+        "english": "It needs a little salt.",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/soup-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "አሁንስ እንዴት ነው?",
+        "transliteration": "ahuniss indet naw?",
+        "english": "How is it now?",
+        "start": 5.21,
+        "end": 7.71,
+        "clip": "Audio/scenes/chatterbox/soup-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "አሁን ጥሩ ነው።",
+        "transliteration": "ahun tiru naw.",
+        "english": "It’s good now.",
+        "start": 7.74,
+        "end": 10.24,
+        "clip": "Audio/scenes/chatterbox/soup-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "lights-out",
+    "title": "Lights out",
+    "group": "At home",
+    "keyword": "መብራት",
+    "poster": 10,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "እንደገና መብራት ጠፋ?",
+        "transliteration": "indagena mabrat tafa?",
+        "english": "Did the power go out again?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/lights-out-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "አዎ፣ ሻማ የት አለ?",
+        "transliteration": "awo, shama yat alla?",
+        "english": "Yes. Where’s a candle?",
+        "start": 2.68,
+        "end": 6.04,
+        "clip": "Audio/scenes/chatterbox/lights-out-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "መሳቢያው ውስጥ ነው።",
+        "transliteration": "masabiyaw wist naw.",
+        "english": "It’s in the drawer.",
+        "start": 6.07,
+        "end": 8.57,
+        "clip": "Audio/scenes/chatterbox/lights-out-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "መብራት ተመለሰ!",
+        "transliteration": "mabrat tamallasa!",
+        "english": "The power’s back!",
+        "start": 8.6,
+        "end": 11.1,
+        "clip": "Audio/scenes/chatterbox/lights-out-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "wet-laundry",
+    "title": "Rain on the laundry",
+    "group": "At home",
+    "keyword": "ዝናብ",
+    "poster": 2,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ዝናብ ሊዘንብ ነው።",
+        "transliteration": "zinab lizanib naw.",
+        "english": "It’s about to rain.",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/wet-laundry-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ልብሶቹ ደርቀዋል?",
+        "transliteration": "libsochu darkawal?",
+        "english": "Are the clothes dry?",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/wet-laundry-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ገና እርጥብ ናቸው።",
+        "transliteration": "gena irtib nachaw.",
+        "english": "They’re still damp.",
+        "start": 5.21,
+        "end": 7.94,
+        "clip": "Audio/scenes/chatterbox/wet-laundry-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ቶሎ እናስገባቸው።",
+        "transliteration": "tolo inasgabachaw.",
+        "english": "Let’s bring them in quickly.",
+        "start": 7.97,
+        "end": 10.47,
+        "clip": "Audio/scenes/chatterbox/wet-laundry-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "at-the-door",
+    "title": "Who is it?",
+    "group": "At home",
+    "keyword": "በር",
+    "poster": 10,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ማን ነው?",
+        "transliteration": "man naw?",
+        "english": "Who is it?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/at-the-door-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "እኔ ነኝ፣ ሳራ።",
+        "transliteration": "ine nany, Sara.",
+        "english": "It’s me, Sara.",
+        "start": 2.68,
+        "end": 5.27,
+        "clip": "Audio/scenes/chatterbox/at-the-door-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "አንድ ደቂቃ።",
+        "transliteration": "and dakika.",
+        "english": "One moment.",
+        "start": 5.3,
+        "end": 7.8,
+        "clip": "Audio/scenes/chatterbox/at-the-door-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "በሩ ክፍት ነው።",
+        "transliteration": "baru kift naw.",
+        "english": "The door is open.",
+        "start": 7.83,
+        "end": 10.33,
+        "clip": "Audio/scenes/chatterbox/at-the-door-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "title": "The sun comes out",
+    "group": "With people",
+    "keyword": "ፀሐይ",
+    "poster": 9,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "የአየር ሁኔታው እንዴት ነው?",
+        "transliteration": "ya-ayar hunetaw indet naw?",
+        "english": "How’s the weather?",
+        "start": 0.1,
+        "end": 2.93,
+        "clip": "Audio/conversations/azure/am-ET-AmehaNeural/conv-10-01.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ዝናብ ይዘንባል።",
+        "transliteration": "zinab yizanbal.",
+        "english": "It’s raining.",
+        "start": 3,
+        "end": 5.6,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-082-it-s-raining.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ፀሐይ ወጥቷል።",
+        "transliteration": "tsahay watwal.",
+        "english": "The sun’s out!",
+        "start": 6.4,
+        "end": 9.14,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-085-the-sun-is-out.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ቆንጆ የአየር ሁኔታ።",
+        "transliteration": "konjo ya-ayer huneta.",
+        "english": "Beautiful weather.",
+        "start": 9.2,
+        "end": 12.11,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-083-beautiful-weather.mp3"
+      }
+    ]
+  },
+  {
+    "id": "phone-call",
+    "title": "Can you hear me?",
+    "group": "With people",
+    "keyword": "ሃሎ",
+    "poster": 9,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ሃሎ፣ ይሰማሻል?",
+        "transliteration": "halo, yisamashal?",
+        "english": "Hello, can you hear me?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/phone-call-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "በደንብ አይሰማኝም።",
+        "transliteration": "badanb ayisamanyimm.",
+        "english": "I can’t hear you well.",
+        "start": 2.68,
+        "end": 5.18,
+        "clip": "Audio/scenes/chatterbox/phone-call-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "አሁንስ ይሰማሻል?",
+        "transliteration": "ahuniss yisamashal?",
+        "english": "Can you hear me now?",
+        "start": 5.21,
+        "end": 7.71,
+        "clip": "Audio/scenes/chatterbox/phone-call-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "አሁን ግልጽ ነው።",
+        "transliteration": "ahun gilts naw.",
+        "english": "It’s clear now.",
+        "start": 7.74,
+        "end": 10.24,
+        "clip": "Audio/scenes/chatterbox/phone-call-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "borrowed-book",
+    "title": "Borrowing a book",
+    "group": "With people",
+    "keyword": "መጽሐፍ",
+    "poster": 2,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "መጽሐፉን ጨረስከው?",
+        "transliteration": "mashafun charraskaw?",
+        "english": "Did you finish the book?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/borrowed-book-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ሁለት ገጽ ቀርቶኛል።",
+        "transliteration": "hulat gats kartonyal.",
+        "english": "I have two pages left.",
+        "start": 2.68,
+        "end": 5.42,
+        "clip": "Audio/scenes/chatterbox/borrowed-book-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ከዚያ ልዋሰው?",
+        "transliteration": "kaziya liwasaw?",
+        "english": "Can I borrow it then?",
+        "start": 5.45,
+        "end": 7.95,
+        "clip": "Audio/scenes/chatterbox/borrowed-book-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "ነገ አመጣልሻለሁ።",
+        "transliteration": "naga amatalishalahu.",
+        "english": "I’ll bring it to you tomorrow.",
+        "start": 7.98,
+        "end": 10.48,
+        "clip": "Audio/scenes/chatterbox/borrowed-book-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "group-photo",
+    "title": "Group photo",
+    "group": "With people",
+    "keyword": "ፎቶ",
+    "poster": 8,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "አንድ ፎቶ ላንሳችሁ?",
+        "transliteration": "and foto lansachihu?",
+        "english": "Shall I take your picture?",
+        "start": 0.1,
+        "end": 2.65,
+        "clip": "Audio/scenes/chatterbox/group-photo-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "አዎ፣ እዚህ እንቁም?",
+        "transliteration": "awo, izzih inkum?",
+        "english": "Yes. Shall we stand here?",
+        "start": 2.68,
+        "end": 5.22
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ትንሽ ወደ ግራ።",
+        "transliteration": "tinish wada gira.",
+        "english": "A little to the left.",
+        "start": 5.25,
+        "end": 7.75,
+        "clip": "Audio/scenes/chatterbox/group-photo-3.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "እዚህ በጣም ጥሩ ነው።",
+        "transliteration": "izzih batam tiru naw.",
+        "english": "Here is perfect.",
+        "start": 7.78,
+        "end": 10.28,
+        "clip": "Audio/scenes/chatterbox/group-photo-4.mp3"
+      }
+    ]
+  },
+  {
+    "id": "okay",
+    "title": "Okay!",
+    "group": "Handy words",
+    "keyword": "እሺ",
+    "poster": 3.2,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "አርባ ብር።",
+        "transliteration": "arba birr.",
+        "english": "Forty birr.",
+        "start": 0.1,
+        "end": 2.51,
+        "clip": "Audio/scenes/chatterbox/okay-1.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "እሺ።",
+        "transliteration": "ishi.",
+        "english": "Okay.",
+        "start": 2.53,
+        "end": 3.7,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-028-ok-alright.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "እዚህ ቆም በል።",
+        "transliteration": "izzih kom bal.",
+        "english": "Stop here.",
+        "start": 4.8,
+        "end": 6.6,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-056-stop-here.mp3"
+      },
+      {
+        "lineNum": 4,
+        "amharic": "እሺ።",
+        "transliteration": "ishi.",
+        "english": "Okay.",
+        "start": 6.62,
+        "end": 7.8,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-028-ok-alright.mp3"
+      }
+    ]
+  },
+  {
+    "id": "thank-you",
+    "title": "Thank you",
+    "group": "Handy words",
+    "keyword": "አመሰግናለሁ",
+    "poster": 9,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "አመሰግናለሁ።",
+        "transliteration": "ameseginalehu.",
+        "english": "Thank you.",
+        "start": 2.5,
+        "end": 4.4,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-012-thank-you.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "አንድ ኪሎ ሜትር ያህል።",
+        "transliteration": "and kilo meter yahil.",
+        "english": "About a kilometer.",
+        "start": 5.4,
+        "end": 7.5,
+        "clip": "Audio/scenes/chatterbox/how-much-4.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "በጣም አመሰግናለሁ።",
+        "transliteration": "batam ameseginalehu.",
+        "english": "Thank you very much.",
+        "start": 7.52,
+        "end": 10.52,
+        "clip": "Audio/conversations/azure/am-ET-AmehaNeural/conv-04-07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "questions",
+    "title": "How, where, how much",
+    "group": "Handy words",
+    "keyword": "የት",
+    "poster": 9.5,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "እንደምን ነህ?",
+        "transliteration": "indamin nah?",
+        "english": "How are you?",
+        "start": 0.1,
+        "end": 3.16,
+        "clip": "Audio/phrases/azure/am-ET-AmehaNeural/phrase-002-how-are-you.mp3"
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ይቅርታ፣ ቦሌ የት ነው?",
+        "transliteration": "yikirta, Bole yat naw?",
+        "english": "Excuse me, where’s Bole?",
+        "start": 3.18,
+        "end": 6.48
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ይህ ምን ያህል ነው?",
+        "transliteration": "yih min yahil naw?",
+        "english": "How much is this?",
+        "start": 6.5,
+        "end": 9.7,
+        "clip": "Audio/scenes/chatterbox/how-much-1.mp3"
+      }
+    ]
+  },
+  {
+    "id": "comes-last",
+    "title": "“Is” comes last",
+    "group": "Handy words",
+    "keyword": "ነው",
+    "poster": 9,
+    "lines": [
+      {
+        "lineNum": 1,
+        "amharic": "ይቅርታ፣ ቦሌ የት ነው?",
+        "transliteration": "yikirta, Bole yat naw?",
+        "english": "Excuse me, where’s Bole?",
+        "start": 0.1,
+        "end": 3
+      },
+      {
+        "lineNum": 2,
+        "amharic": "ሃምሳ ብር ነው።",
+        "transliteration": "hamsa birr naw.",
+        "english": "It’s fifty birr.",
+        "start": 3.9,
+        "end": 6.1,
+        "clip": "Audio/scenes/chatterbox/how-much-2.mp3"
+      },
+      {
+        "lineNum": 3,
+        "amharic": "ውድ ነው። ሰላሳ ብር?",
+        "transliteration": "wid naw. salasa birr?",
+        "english": "That’s expensive. Thirty birr?",
+        "start": 6.6,
+        "end": 9.6,
+        "clip": "Audio/scenes/chatterbox/comes-last-3.mp3"
+      }
+    ]
+  }
+]

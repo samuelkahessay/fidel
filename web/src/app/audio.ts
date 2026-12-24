@@ -3,10 +3,12 @@
 import { signal } from '@preact/signals'
 import { content } from './store'
 
-export type AudioKind = 'phrase' | 'vocabulary' | 'conversationLine' | 'fidelCharacter'
+export type AudioKind = 'phrase' | 'vocabulary' | 'conversationLine' | 'fidelCharacter' | 'sceneLine'
 
 export const playing = signal<string | null>(null)
 let current: HTMLAudioElement | null = null
+/** Counts play and stop calls, so a clip that finishes loading late never talks over a newer one. */
+let turn = 0
 
 export function clipPath(kind: AudioKind, id: string): string | null {
   return content.value?.audio[`${kind}:${id}`] ?? null
@@ -22,6 +24,8 @@ export function wordClip(amharic: string): string | null {
 }
 
 const blobs = new Map<string, Promise<string>>()
+/** Clips are about 15 KB, so one that takes this many milliseconds has stalled. */
+const loadTimeout = 8000
 
 /**
  * Fetches the whole clip (a cacheable 200, unlike the 206 range responses an
@@ -31,7 +35,7 @@ function clipUrl(path: string): Promise<string> {
   if (!blobs.has(path)) {
     blobs.set(
       path,
-      fetch(`${import.meta.env.BASE_URL}audio/${path}`).then(async (r) => {
+      fetch(`${import.meta.env.BASE_URL}audio/${path}`, { signal: AbortSignal.timeout(loadTimeout) }).then(async (r) => {
         if (!r.ok) throw new Error(`audio ${path}: HTTP ${r.status}`)
         return URL.createObjectURL(await r.blob())
       }),
@@ -40,32 +44,41 @@ function clipUrl(path: string): Promise<string> {
   return blobs.get(path)!
 }
 
-export async function play(path: string | null, key = path ?? ''): Promise<void> {
-  if (!path) return
+export function stop() {
+  turn++
   current?.pause()
-  playing.value = key
-  let src: string
-  try {
-    src = await clipUrl(path)
-  } catch {
-    blobs.delete(path)
-    playing.value = null
-    return
-  }
-  const audio = new Audio(src)
-  current = audio
-  playing.value = key
-  audio.onended = audio.onerror = () => {
-    if (current === audio) playing.value = null
-  }
-  try {
-    await audio.play()
-  } catch {
-    playing.value = null
-  }
+  current = null
+  playing.value = null
 }
 
-export const playContent = (kind: AudioKind, id: string) => play(clipPath(kind, id), `${kind}:${id}`)
+/** How a clip finished. "stopped" means something else took over or the browser paused it. */
+export type Played = 'ended' | 'stopped' | 'failed'
+
+/** Replaces whatever is playing, and settles once this clip is over. */
+export async function play(path: string | null, key = path ?? '', rate = 1): Promise<Played> {
+  stop()
+  if (!path) return 'failed'
+  const mine = turn
+  playing.value = key
+  const audio = await clipUrl(path).then((src) => new Audio(src), () => { blobs.delete(path); return null })
+  if (mine !== turn) return 'stopped'
+  if (!audio) {
+    playing.value = null
+    return 'failed'
+  }
+  audio.playbackRate = rate
+  current = audio
+  const how = await new Promise<Played>((done) => {
+    audio.onpause = () => done(audio.ended ? 'ended' : 'stopped')
+    audio.onended = () => done('ended')
+    audio.onerror = () => done('failed')
+    audio.play().catch(() => done(mine === turn ? 'failed' : 'stopped'))
+  })
+  if (current === audio) playing.value = null
+  return how
+}
+
+export const playContent = (kind: AudioKind, id: string, rate = 1) => play(clipPath(kind, id), `${kind}:${id}`, rate)
 
 /** Downloads every clip into the service worker cache for full offline use. */
 export async function downloadAllAudio(onProgress: (done: number, total: number) => void): Promise<void> {

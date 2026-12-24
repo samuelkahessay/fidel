@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { content, openApp } from './helpers'
 
-test('Practice lists all eleven modes', async ({ page }) => {
+test('Practice lists all twelve modes', async ({ page }) => {
   await openApp(page, 'practice')
-  await expect(page.locator('a.list-item[href^="#/practice/"]')).toHaveCount(11)
+  await expect(page.locator('a.list-item[href^="#/practice/"]')).toHaveCount(12)
 })
 
 test('Flashcards: reveal, rate twenty cards, see results', async ({ page }) => {

@@ -33420,21 +33420,6 @@
     "sourceTextHash": "16e2cd79fdcc3868da1c6e5cdcdb87b139dcf6b2c043f25af20f882119dccb71"
   },
   {
-    "id": "conv-29-01__azure__am-ET-AmehaNeural",
-    "contentType": "conversationLine",
-    "contentId": "29-1",
-    "language": "am-ET",
-    "provider": "azure",
-    "voice": "am-ET-AmehaNeural",
-    "assetRole": "active",
-    "assetSet": "conversation-lines-v1",
-    "format": "mp3",
-    "file": "Audio/conversations/azure/am-ET-AmehaNeural/conv-29-01.mp3",
-    "englishSlug": "placeholder",
-    "text": "ሃና፣ በእኔ አስteyayet no",
-    "sourceTextHash": "24701f17064f4324fb13af0472ed28e1d70b3a01d6d744f99207467402d173db"
-  },
-  {
     "id": "conv-30-01__azure__am-ET-AmehaNeural",
     "contentType": "conversationLine",
     "contentId": "30-1",

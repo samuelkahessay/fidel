@@ -1,0 +1,134 @@
+.guide {
+  padding-bottom: 56px;
+}
+.guide > h1 {
+  margin-top: 32px;
+}
+.guide h2 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 40px 0 8px;
+}
+.guide > p {
+  max-width: 42em;
+}
+.guide b {
+  font-weight: 500;
+}
+.guide small, .guide i {
+  color: var(--ink-secondary);
+}
+.clip {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+.clip:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.scroll {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.guide table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.guide th, .guide td {
+  padding: 8px clamp(4px, 1.5vw, 10px);
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+}
+.guide caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 24px 0 8px;
+}
+.guide td [lang='am'] {
+  font-size: 20px;
+}
+.tables {
+  display: grid;
+  gap: 0 48px;
+}
+.guide .chart-table {
+  min-width: 320px;
+  table-layout: fixed;
+  text-align: center;
+}
+.chart-table th, .chart-table td {
+  text-align: center;
+  padding: 0;
+}
+.chart-table td {
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  line-height: 1.25;
+}
+.chart-table td:not([data-clip]), .chart-table .clip {
+  padding: 8px 2px;
+}
+.chart-table thead td {
+  background: none;
+  border: 0;
+}
+.chart-table .clip:hover {
+  background: var(--paper-accent);
+}
+.chart-table b {
+  display: block;
+  font-size: clamp(22px, 6vw, 28px);
+}
+
+.guide-scenes {
+  display: grid;
+  gap: 32px 40px;
+  margin-top: 32px;
+}
+.guide-scenes section {
+  display: grid;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.guide-scenes img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.guide-scenes h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+.guide-scenes h2 [lang='am'] {
+  color: var(--terracotta-deep);
+  font-weight: 500;
+}
+.guide-scenes ol {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.guide-scenes li b {
+  display: block;
+  font-size: 19px;
+}
+.guide-scenes li span {
+  display: block;
+}
+@media (min-width: 860px) {
+  .guide-scenes, .tables {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-scenes section {
+    grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  }
+}

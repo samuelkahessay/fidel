@@ -94,7 +94,26 @@ export interface NumericReference {
   fractions: Example[]
 }
 
-/** What `build/content.ts` serves as content.json. */
+export interface SceneLine extends Example {
+  lineNum: number
+  /** Seconds into the artwork's animation. */
+  start: number
+  end: number
+}
+
+/** A short illustrated exchange. The artwork is `scenes/<id>.svg`, with a still at `scenes/<id>.webp`. */
+export interface Scene {
+  id: string
+  title: string
+  group: string
+  /** The Amharic word to notice. */
+  keyword: string
+  /** The second the still was taken at. */
+  poster: number
+  lines: SceneLine[]
+}
+
+/** What `plugins/content.ts` serves as content.json. */
 export interface RawContent {
   fidelChart: FidelCharacter[]
   patterns: Pattern[]
@@ -105,6 +124,7 @@ export interface RawContent {
   readingPassages: ReadingPassage[]
   sentenceExercises: SentenceExercise[]
   numbers: NumericReference
+  scenes: Scene[]
   /** `${contentType}:${contentId}` → path under audio/ */
   audio: Record<string, string>
   /** Character id → glyph stroke width at the 300×300 tracing canvas, measured by the iOS app. */

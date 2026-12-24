@@ -1,6 +1,7 @@
 import { render } from 'preact'
 import { registerSW } from 'virtual:pwa-register'
 import '../styles/app.css'
+import '../styles/scenes.css'
 import { loadContent } from '../content/content'
 import { registerFonts } from '../fonts'
 import { startAccounts } from './account'
