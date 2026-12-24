@@ -67,7 +67,7 @@
         "transliteration": "dahna hunyi, Hirut."
       }
     ],
-    "title": "INFORMAL GREETING (Meeting a Friend)"
+    "title": "Meeting a friend"
   },
   {
     "difficulty": 2,
@@ -116,7 +116,7 @@
         "transliteration": "dahna yiwalu."
       }
     ],
-    "title": "FORMAL GREETING (Meeting an Acquaintance)"
+    "title": "Greeting someone formally"
   },
   {
     "difficulty": 2,
@@ -193,7 +193,7 @@
         "transliteration": "dahna yihunu."
       }
     ],
-    "title": "ORDERING COFFEE (At a Cafe)"
+    "title": "Ordering coffee"
   },
   {
     "difficulty": 2,
@@ -256,7 +256,7 @@
         "transliteration": "minim aydallam. dahna yihunu."
       }
     ],
-    "title": "ASKING FOR DIRECTIONS"
+    "title": "Asking for directions"
   },
   {
     "difficulty": 1,
@@ -319,7 +319,7 @@
         "transliteration": "awo, tamari nany. ahun amaranya imaralahu."
       }
     ],
-    "title": "INTRODUCING YOURSELF"
+    "title": "Introducing yourself"
   },
   {
     "difficulty": 3,
@@ -382,7 +382,7 @@
         "transliteration": "ameseginalehu. dahna yihunu."
       }
     ],
-    "title": "SHOPPING AT THE MARKET"
+    "title": "Shopping at the market"
   },
   {
     "difficulty": 2,
@@ -438,7 +438,7 @@
         "transliteration": "konjo simoch nachaw."
       }
     ],
-    "title": "TALKING ABOUT FAMILY"
+    "title": "Talking about family"
   },
   {
     "difficulty": 2,
@@ -487,7 +487,7 @@
         "transliteration": "ishi. naga ingananyalan."
       }
     ],
-    "title": "MAKING PLANS"
+    "title": "Making plans"
   },
   {
     "difficulty": 2,
@@ -564,7 +564,7 @@
         "transliteration": "ishi. naga ingananyalan."
       }
     ],
-    "title": "PHONE CONVERSATION"
+    "title": "A phone conversation"
   },
   {
     "difficulty": 2,
@@ -613,7 +613,7 @@
         "transliteration": "ine buna itat'alahu."
       }
     ],
-    "title": "SMALL TALK (Weather & Daily Life)"
+    "title": "Small talk: weather and daily life"
   },
   {
     "difficulty": 2,
@@ -676,7 +676,7 @@
         "transliteration": "hulat mato birr naw. dahna yihunu."
       }
     ],
-    "title": "AT THE DOCTOR'S OFFICE"
+    "title": "At the doctor’s office"
   },
   {
     "difficulty": 2,
@@ -746,7 +746,7 @@
         "transliteration": "tikil! sostu-nim matat'at allabih."
       }
     ],
-    "title": "ETHIOPIAN COFFEE CEREMONY"
+    "title": "The coffee ceremony"
   },
   {
     "difficulty": 2,
@@ -809,7 +809,7 @@
         "transliteration": "tiru naw. bar sabat. melkam guzo!"
       }
     ],
-    "title": "AT THE AIRPORT"
+    "title": "At the airport"
   },
   {
     "difficulty": 2,
@@ -872,7 +872,7 @@
         "transliteration": "dahna yihunu."
       }
     ],
-    "title": "TAKING A TAXI / MINIBUS"
+    "title": "Taking a taxi or minibus"
   },
   {
     "difficulty": 3,
@@ -949,7 +949,7 @@
         "transliteration": "batam konjo bahil! fatari yibarikachaw!"
       }
     ],
-    "title": "ETHIOPIAN WEDDING"
+    "title": "An Ethiopian wedding"
   },
   {
     "difficulty": 2,
@@ -1012,7 +1012,7 @@
         "transliteration": "batam konjo bahil naw. inhid!"
       }
     ],
-    "title": "MESKEL CELEBRATION"
+    "title": "Celebrating Meskel"
   },
   {
     "difficulty": 2,
@@ -1075,7 +1075,7 @@
         "transliteration": "batam tafach! ameseginalehu la-ingida takababal!"
       }
     ],
-    "title": "VISITING A FRIEND'S HOME"
+    "title": "Visiting a friend’s home"
   },
   {
     "difficulty": 1,
@@ -1124,7 +1124,7 @@
         "transliteration": "tiru sira naw! ine doktar nany."
       }
     ],
-    "title": "DAILY ROUTINE & WORK"
+    "title": "Daily routine and work"
   },
   {
     "difficulty": 2,
@@ -1201,7 +1201,7 @@
         "transliteration": "awo, haya arat saat. melkam koyita!"
       }
     ],
-    "title": "HOTEL CHECK-IN"
+    "title": "Checking in to a hotel"
   },
   {
     "difficulty": 2,
@@ -1278,7 +1278,7 @@
         "transliteration": "awo, batam tafach! hisab ibakkih."
       }
     ],
-    "title": "ORDERING AT A RESTAURANT"
+    "title": "Ordering at a restaurant"
   },
   {
     "difficulty": 2,
@@ -1355,7 +1355,7 @@
         "transliteration": "mato hamsa birr naw. bizu iraf. dahna yihunu."
       }
     ],
-    "title": "AT THE PHARMACY"
+    "title": "At the pharmacy"
   },
   {
     "difficulty": 2,
@@ -1432,7 +1432,7 @@
         "transliteration": "darasanyun tabikaw yaskamit'u. dahna yihunu."
       }
     ],
-    "title": "AT THE BANK (Changing Money)"
+    "title": "Changing money at the bank"
   },
   {
     "difficulty": 2,
@@ -1509,7 +1509,7 @@
         "transliteration": "kalal naw! na! batam konjo chawata naw zare!"
       }
     ],
-    "title": "A NIGHT OUT (Traditional Music)"
+    "title": "A night of traditional music"
   },
   {
     "difficulty": 3,
@@ -1586,11 +1586,11 @@
         "transliteration": "awo, izzih silik alla. darasany isatiwotalahu. tasfa atakwarit'u."
       }
     ],
-    "title": "REPORTING A LOST BAG (Police Station)"
+    "title": "Reporting a lost bag"
   },
   {
     "id": 25,
-    "title": "A Job Interview",
+    "title": "A job interview",
     "difficulty": 3,
     "lines": [
       {
@@ -1681,7 +1681,7 @@
   },
   {
     "id": 26,
-    "title": "A VISIT TO THE DOCTOR (Describing Symptoms)",
+    "title": "Describing symptoms to a doctor",
     "difficulty": 3,
     "lines": [
       {
@@ -1758,7 +1758,7 @@
   },
   {
     "id": 27,
-    "title": "At the Bank: Opening an Account and Changing Money",
+    "title": "Opening a bank account",
     "difficulty": 3,
     "lines": [
       {
@@ -1849,7 +1849,7 @@
   },
   {
     "id": 28,
-    "title": "Renting an Apartment",
+    "title": "Renting an apartment",
     "difficulty": 3,
     "lines": [
       {
@@ -1939,22 +1939,8 @@
     ]
   },
   {
-    "id": 29,
-    "title": "City or Countryside?",
-    "difficulty": 3,
-    "lines": [
-      {
-        "lineNum": 1,
-        "speaker": "Yonas",
-        "amharic": "ሃና፣ በእኔ አስteyayet no",
-        "transliteration": "placeholder",
-        "english": "placeholder"
-      }
-    ]
-  },
-  {
     "id": 30,
-    "title": "የሳምንት መጨረሻ ወግ — Sara & Dawit",
+    "title": "Weekend chat: Sara and Dawit",
     "difficulty": 3,
     "lines": [
       {
