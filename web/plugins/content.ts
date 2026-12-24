@@ -162,10 +162,11 @@ export function fidelContent(): Plugin {
     },
     // Precached by the service worker, so emitted into the bundle itself.
     async generateBundle() {
-      for (const file of fs.readdirSync(scenesDir)) {
+      const content = buildContent()
+      for (const file of content.scenes.flatMap(({ id }) => [`${id}.svg`, `${id}.webp`])) {
         this.emitFile({ type: 'asset', fileName: `scenes/${file}`, source: fs.readFileSync(path.join(scenesDir, file)) })
       }
-      this.emitFile({ type: 'asset', fileName: 'content.json', source: JSON.stringify(buildContent()) })
+      this.emitFile({ type: 'asset', fileName: 'content.json', source: JSON.stringify(content) })
       for (const [target, ttf] of Object.entries(fonts)) {
         this.emitFile({ type: 'asset', fileName: target, source: await woff2(ttf) })
       }

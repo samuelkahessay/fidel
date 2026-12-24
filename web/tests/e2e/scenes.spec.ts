@@ -51,6 +51,20 @@ test('a scene waits for each clip, however late it loads', async ({ page }) => {
   expect(await clips()).toEqual(['playing 1', 'ended 1', 'playing 2', 'ended 2'])
 })
 
+test('artwork that arrives late still plays the whole line', async ({ page }) => {
+  let release = () => {}
+  const held = new Promise<void>((r) => { release = r })
+  await page.route(/\/audio\/|\/scenes\/at-the-door\.svg/, async (route) => { await held; await route.continue() })
+  await openApp(page, 'scene/at-the-door')
+  await page.getByRole('button', { name: 'Play scene' }).click()
+  await page.waitForTimeout(3000) // Past the first line, which lasts 2.5 seconds around a half-second clip.
+  release()
+  await expect(page.locator('.scene-stage svg')).toBeVisible()
+  const start = Date.now()
+  await expect(page.locator('.scene-line').nth(1)).toHaveAttribute('aria-current', 'true')
+  expect(Date.now() - start).toBeGreaterThan(2000)
+})
+
 for (const button of ['Stop', 'Your turn']) {
   test(`${button} keeps the next line from starting`, async ({ page }) => {
     const clips = await recordClips(page)

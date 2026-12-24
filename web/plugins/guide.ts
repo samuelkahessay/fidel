@@ -47,7 +47,7 @@ function scenes(list: Scene[], { base, clip }: Site): string {
 <h1>Everyday Amharic in ${list.length} scenes</h1>
 <p class="lead">Short exchanges you can use: ordering coffee, asking the price, answering the door. Each has the Amharic, how to say it, and the English.</p>
 <p class="fine">Voices are generated. A native speaker hasn't checked these lines, and <a href="https://github.com/samuelkahessay/fidel/issues/new?template=content-correction.yml">corrections are welcome</a>.</p>
-<div class="guide-scenes">${list.map((scene) => ({ ...scene, id: escape(scene.id) })).map((scene) => `
+<div class="guide-scenes">${list.map((scene) => `
 <section id="${scene.id}" aria-labelledby="${scene.id}-title">
 <img src="${base}scenes/${scene.id}.webp" alt="" width="540" height="648" loading="lazy" />
 <div><h2 id="${scene.id}-title">${escape(scene.title)} ${am(scene.keyword)}</h2>

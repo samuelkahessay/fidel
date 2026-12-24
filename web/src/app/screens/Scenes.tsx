@@ -85,11 +85,13 @@ function Stage({ scene, cue, onEnd }: { scene: Scene; cue: Cue | null; onEnd: (c
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     svg?.setCurrentTime(still ? line.end : line.start)
     if (!still) svg?.unpauseAnimations()
+    // The line starts over when the artwork arrives late, and only the latest start may end it.
+    let live = true
     const timer = setTimeout(() => {
       svg?.pauseAnimations()
-      void cue.spoken.then(() => onEnd(cue))
+      void cue.spoken.then(() => { if (live) onEnd(cue) })
     }, (line.end - line.start) * 1000)
-    return () => clearTimeout(timer)
+    return () => { live = false; clearTimeout(timer) }
   }, [markup, cue])
 
   return (
