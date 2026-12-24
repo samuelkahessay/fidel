@@ -3,6 +3,8 @@
 .github/ISSUE_TEMPLATE/config.yml
 .github/ISSUE_TEMPLATE/content-correction.yml
 .github/public-files
+.github/readme/fidel-still.jpg
+.github/readme/fidel.svg
 .github/pull_request_template.md
 .github/workflows/pages.yml
 .github/workflows/public.yml

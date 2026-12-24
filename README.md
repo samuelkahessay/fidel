@@ -1,10 +1,22 @@
 # Fidel — Learn Amharic
 
-[Start learning](https://samuelkahessay.github.io/fidel/) · [iOS source](https://github.com/samuelkahessay/fidel-ios) · [Suggest a correction](https://github.com/samuelkahessay/fidel/issues/new?template=content-correction.yml)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/fidel-still.jpg">
+  <img src=".github/readme/fidel.svg" width="100%" alt="The word ፊደል, fidel, being written stroke by stroke as the sun rises over the Ethiopian highlands.">
+</picture>
+
+**[Start learning](https://samuelkahessay.github.io/fidel/)** · [iOS source](https://github.com/samuelkahessay/fidel-ios) · [Suggest a correction](https://github.com/samuelkahessay/fidel/issues/new?template=content-correction.yml)
 
 Fidel is a web-first Amharic course for English speakers. Learn the Ge'ez script (ፊደል, *fidel*), build vocabulary and practice conversations in your browser. Open **Today** to start a lesson or pick up where you left off. No account or installation is required.
 
 The browser app saves progress in IndexedDB. After the first online visit, lessons work offline. Audio and tracing guides are cached as you use them. For every pronunciation clip offline, choose **You → Download all audio**. Export a backup under **You** before clearing site data or switching browsers.
+
+<p align="center">
+  <img src="web/public/screenshots/today.jpg" width="24%" alt="The Today screen, with the next lesson and a phrase of the day.">
+  <img src="web/public/screenshots/learn.jpg" width="24%" alt="The Learn screen, showing the open lesson path.">
+  <img src="web/public/screenshots/practice.jpg" width="24%" alt="The Practice screen, listing drills and flashcards.">
+  <img src="web/public/screenshots/chart.jpg" width="24%" alt="The Fidel grid, 34 rows of consonants by seven vowel forms.">
+</p>
 
 ## Run the web app
 
