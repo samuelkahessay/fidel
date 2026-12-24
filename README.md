@@ -2,7 +2,7 @@
 
 [Start learning](https://samuelkahessay.github.io/fidel/) · [iOS source](https://github.com/samuelkahessay/fidel-ios) · [Suggest a correction](https://github.com/samuelkahessay/fidel/issues/new?template=content-correction.yml)
 
-Fidel is a web-first Amharic course for English speakers. Learn the Ge'ez script (ፊደል, *fidel*), build vocabulary and practice conversations in your browser. Open **Today** to start a lesson or pick up where you left off. No account or installation is required.
+Fidel is a web-first Amharic course for English speakers. Learn the Ge'ez script (ፊደል, *fidel*), build vocabulary, watch short illustrated scenes and practice conversations in your browser. Open **Today** to start a lesson or pick up where you left off. No account or installation is required.
 
 The browser app saves progress in IndexedDB. After the first online visit, lessons work offline. Audio and tracing guides are cached as you use them. For every pronunciation clip offline, choose **You → Download all audio**. Export a backup under **You** before clearing site data or switching browsers.
 
@@ -27,13 +27,15 @@ npx playwright install chromium webkit
 npm run e2e
 ```
 
-The [Pages workflow](.github/workflows/pages.yml) tests a production build under the repository path and deploys from `main`. Run `FIDEL_BASE=/fidel/ npm run e2e` to exercise that path locally. The site root opens Today, `#/learn` opens the lesson path, and `about/` contains the product overview. Old `app/` links retain their route.
+The [Pages workflow](.github/workflows/pages.yml) tests a production build under the repository path and deploys from `main`. Run `FIDEL_BASE=/fidel/ npm run e2e` to exercise that path locally. The site root opens Today, `#/learn` opens the lesson path, and `about/` contains the product overview. `guide/alphabet/`, `guide/scenes/` and `guide/numbers/` are plain pages built from the curriculum that read without JavaScript. Set `FIDEL_SITE_URL` to your origin to add canonical links and a sitemap. Old `app/` links retain their route.
 
 ## What's inside
 
 **Learning path.** Eight lessons (greetings, family, directions, food, time, health, travel, culture) on an open path. Nothing is locked. A recommended next step picks due reviews, then lessons in progress, then new lessons, sized to a daily goal. Fidel characters are taught inside the lessons that use them, and each lesson shows a mastery ring.
 
-**Practice.** Flashcards with FSRS spaced repetition, quizzes (multiple choice and typed), sentence builder, word order, fill the blank, grammar reference, graded reading passages, match pairs, speed drill, pronunciation, and character tracing with stroke-by-stroke feedback.
+**Scenes.** Twenty everyday moments with animated artwork, from ordering coffee to finding a missing key. Play the scene, tap a line to hear it again, then choose the lines yourself.
+
+**Practice.** Flashcards with FSRS spaced repetition, listening, quizzes (multiple choice and typed), sentence builder, word order, fill the blank, grammar reference, graded reading passages, match pairs, speed drill, pronunciation, and character tracing with stroke-by-stroke feedback.
 
 **Reference.** The full Fidel chart, a phrasebook, vocabulary by category, Ethiopian numbers, months, ordinals and fractions, and cultural notes.
 
@@ -52,13 +54,14 @@ All learner-facing content is plain JSON in [`curriculum/Data`](curriculum/Data)
 | Grammar patterns (including 12 verb-conjugation tables) | 94 |
 | Vocabulary words | 1,038 |
 | Phrases | 706 |
-| Conversations | 30 |
+| Conversations | 29 |
+| Illustrated scenes | 20 |
 | Cultural notes | 90 |
 | Sentence exercises | 24 |
 | Reading passages | 5 |
-| Bundled pronunciation clips | 3,320 |
+| Bundled pronunciation clips | 3,374 |
 
-Pronunciation audio was generated with Azure neural voices and is bundled as MP3s in `curriculum/Audio`, indexed by `curriculum/Data/audio_manifest.json`. See [`docs/audio-asset-library.md`](docs/audio-asset-library.md) before changing audio.
+Pronunciation is generated ahead of time and bundled as MP3s in `curriculum/Audio`. The [curriculum guide](curriculum/README.md) lists the voices, fonts and credits. See [`docs/audio-asset-library.md`](docs/audio-asset-library.md) before changing audio.
 
 ## Curriculum releases
 
@@ -66,8 +69,8 @@ The [free iOS app](https://github.com/samuelkahessay/fidel-ios) bundles a pinned
 
 ## Contributing
 
-Contributions are welcome, especially corrections to Amharic content from native and heritage speakers. See [CONTRIBUTING.md](CONTRIBUTING.md). Planned work is tracked in [`docs/backlog.md`](docs/backlog.md).
+Contributions are welcome, especially corrections to Amharic content from native and heritage speakers. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems as described in [SECURITY.md](SECURITY.md). Planned work is tracked in [`docs/backlog.md`](docs/backlog.md).
 
 ## License
 
-See the existing [MIT License](LICENSE) for the software. This repository split makes no change to existing permissions.
+See the existing [MIT License](LICENSE) for the software. This repository split makes no change to existing permissions. The bundled Noto fonts use the [SIL Open Font License](curriculum/OFL.txt).

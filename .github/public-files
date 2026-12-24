@@ -9,10 +9,12 @@
 .gitignore
 .mcp.json
 AGENTS.md
+CODE_OF_CONDUCT.md
 CONTRIBUTING.md
 GLOSSARY.md
 LICENSE
 README.md
+SECURITY.md
 curriculum/Data/audio_catalog.json
 curriculum/Data/audio_manifest.json
 curriculum/Data/conversations.json
@@ -27,6 +29,8 @@ curriculum/Data/sentence_exercises.json
 curriculum/Data/vocabulary.json
 curriculum/NotoSansEthiopic-Regular.ttf
 curriculum/NotoSerifEthiopic-Regular.ttf
+curriculum/OFL.txt
+curriculum/README.md
 curriculum/Scenes/at-the-door.svg
 curriculum/Scenes/at-the-door.webp
 curriculum/Scenes/blue-shirt.svg
