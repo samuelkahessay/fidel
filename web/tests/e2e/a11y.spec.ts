@@ -7,9 +7,12 @@ const routes = [
   ['learn', './#/learn'],
   ['lesson', './#/lesson/1'],
   ['conversation', './#/conversation/1'],
+  ['scenes', './#/scenes'],
+  ['scene', './#/scene/how-much'],
   ['practice', './#/practice'],
   ['flashcards', './#/practice/flashcards'],
   ['quiz', './#/practice/quiz'],
+  ['listening', './#/practice/listening'],
   ['match', './#/practice/match'],
   ['word order', './#/practice/word-order'],
   ['tracing', './#/practice/tracing/0-1'],
@@ -18,6 +21,10 @@ const routes = [
   ['phrases', './#/reference/phrases'],
   ['selam', './#/selam'],
   ['you', './#/you'],
+  ['alphabet guide', './guide/alphabet/'],
+  ['scenes guide', './guide/scenes/'],
+  ['numbers guide', './guide/numbers/'],
+  ['not found', './404.html'],
 ] as const
 
 for (const [name, url] of routes) {

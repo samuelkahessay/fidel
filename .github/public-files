@@ -86,6 +86,7 @@ tools/audio/azure_audio_manifest.py
 tools/check_public.py
 tools/import_scene.py
 web/.gitignore
+web/404.html
 web/DECISIONS.md
 web/PARITY.md
 web/about/index.html
@@ -111,11 +112,15 @@ web/docs/parity/today.jpg
 web/docs/parity/tracing.jpg
 web/docs/parity/word-order.jpg
 web/docs/parity/you.jpg
+web/guide/alphabet/index.html
+web/guide/numbers/index.html
+web/guide/scenes/index.html
 web/index.html
 web/package-lock.json
 web/package.json
 web/playwright.config.ts
 web/plugins/content.ts
+web/plugins/guide.ts
 web/plugins/subset-font.d.ts
 web/privacy/index.html
 web/public/apple-touch-icon.png
@@ -165,6 +170,7 @@ web/src/app/ui.tsx
 web/src/content/content.ts
 web/src/content/types.ts
 web/src/fonts.ts
+web/src/landing/guide.ts
 web/src/landing/main.ts
 web/src/logic/achievements.ts
 web/src/logic/activity.ts
@@ -179,11 +185,13 @@ web/src/logic/trace/geometry.ts
 web/src/logic/trace/session.ts
 web/src/starterKit.ts
 web/src/styles/app.css
+web/src/styles/guide.css
 web/src/styles/landing.css
 web/src/styles/scenes.css
 web/src/styles/today.css
 web/src/styles/tokens.css
 web/tests/e2e/a11y.spec.ts
+web/tests/e2e/guide.spec.ts
 web/tests/e2e/helpers.ts
 web/tests/e2e/learn.spec.ts
 web/tests/e2e/offline.spec.ts

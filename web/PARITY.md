@@ -1,6 +1,6 @@
 # Web ↔ iOS parity
 
-Fidel opens directly in the browser. Web and iOS share the curriculum in `curriculum/Data`, the pronunciation library, stroke recordings and learning-rule fixtures. This table describes their overlap. **Include** means shared behaviour. **Adapt** means a browser-specific approach. **Exclude** means the feature is available only on iOS.
+Fidel opens directly in the browser. Web and iOS share the curriculum in `curriculum/Data`, the pronunciation library, stroke recordings and learning-rule fixtures. This table describes their overlap. **Include** means shared behaviour. **Web only** means iOS doesn't have it yet. **Adapt** means a browser-specific approach. **Exclude** means the feature is available only on iOS.
 
 | Area | Feature | Web | Reason |
 |---|---|---|---|
@@ -8,9 +8,11 @@ Fidel opens directly in the browser. Web and iOS share the curriculum in `curric
 | **Today** | Recommended next session (`NextStepPlanner`), daily goal ring, quick practice, phrase of the day | Adapt | The same recommendation rules drive a responsive home screen with direct lesson, review and practice links. |
 | **Learn** | Open learning path: 8 lessons in four themed sections, recommended-next hero, mastery rings (New → Mastered) | Include | Pure logic (`CurriculumService`, mastery tiers). |
 | | Lesson detail: patterns, vocabulary, phrases, culture tabs; "Complete" credits XP and Fidel characters | Include | Same content and crediting rules. |
-| | Conversations: line-by-line dialogue, Amharic / transliteration / English, role-play, audio per line | Include | 261 conversation-line clips are bundled. |
+| | Conversations: line-by-line dialogue, Amharic / transliteration / English, role-play, audio per line | Include | 260 conversation-line clips are bundled. The web removed conversation 29, which held only placeholder text. |
+| | Illustrated scenes: 20 animated exchanges with a check at the end | Web only | The artwork and `scenes.json` ship in the shared curriculum, so iOS can adopt them. iOS ignores the files today. |
 | **Practice** | Flashcards with FSRS scheduling | Include | Same FSRS parameters; checked with shared golden fixtures. |
 | | Quiz: multiple choice, typed translation, typed pronunciation | Include | |
+| | Listening: hear a clip, choose its meaning | Web only | Uses the lesson words and phrases. |
 | | Fill the Blank (cloze) | Include | |
 | | Match Pairs | Include | |
 | | Word Order | Include | Tap-to-place tiles work with touch and mouse. |
@@ -24,7 +26,7 @@ Fidel opens directly in the browser. Web and iOS share the curriculum in `curric
 | | Phrasebook (706), vocabulary by category (1,038), search | Include | |
 | | Numbers, Ethiopian months, ordinals, fractions | Include | |
 | | Cultural notes (90) | Include | |
-| **Audio** | Bundled Azure pronunciation clips (3,320) | Include | Served from the same files. Delivery strategy is decided by measurement in Part C. |
+| **Audio** | Bundled generated pronunciation clips (3,374) | Include | Served from the same files. Delivery strategy is decided by measurement in Part C. |
 | | System text-to-speech fallback for text without a clip | Exclude | Browser voices for `am-ET` are rare and poor, so text without a clip just has no play button. |
 | **Selam** | On-device AI tutor (Apple Foundation Models) | Exclude | Apple Foundation Models is unavailable in the browser. You → Selam on iPhone explains the iOS tutor. Existing `#/selam` links still work. |
 | **You** | XP, levels, streaks with weekly freezes, achievements | Include | Same `UserProgress` rules (`checkStreak`, freeze grants). |

@@ -44,6 +44,7 @@ jobs:
         env:
           VITE_FIDEL_OFFICIAL: ${{ github.repository == 'samuelkahessay/fidel' }}
           FIDEL_BASE: /${{ github.event.repository.name }}/
+          FIDEL_SITE_URL: https://${{ github.repository_owner }}.github.io
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -69,6 +70,7 @@ jobs:
         env:
           VITE_FIDEL_OFFICIAL: ${{ github.repository == 'samuelkahessay/fidel' }}
           FIDEL_BASE: /${{ github.event.repository.name }}/
+          FIDEL_SITE_URL: https://${{ github.repository_owner }}.github.io
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
