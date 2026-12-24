@@ -22,10 +22,10 @@ All pronunciation is synthesized. Label it as generated wherever it plays.
 
 A scene is a few lines of dialogue over one animated SVG.
 
-1. Convert the artwork with `python3 tools/import_scene.py path/to/scene.json <id>`. It takes a scene from CodeAV, the tool the current art was made with, removes the caption band and rejects anything other than drawing. You can also write `Scenes/<id>.svg` by hand with SMIL animation and the same `viewBox` as the others.
+1. Convert the artwork with `python3 tools/import_scene.py path/to/scene.json <id>`. It takes a scene from CodeAV, the tool the current art was made with, and removes the caption band. You can also write `Scenes/<id>.svg` by hand with SMIL animation and the same `viewBox` as the others.
 2. Add an entry to `Data/scenes.json`. `start` and `end` are seconds into the animation. The player holds on `end` while the learner reads, so avoid the middle of a transition. `clip` is optional.
 3. Run `npm run scene-posters <id>` in `web/` to render the still at the `poster` second.
-4. Add the new files to `.github/public-files`.
+4. Add the new files to `.github/public-files`, then run `npm test` in `web/`. The app inlines the artwork, so the check accepts only the drawing and animation listed in `web/tests/unit/artwork.ts`.
 
 ## Credits
 

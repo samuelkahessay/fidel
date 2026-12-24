@@ -1,8 +1,5 @@
 import '../styles/landing.css'
 import '../styles/guide.css'
-import { registerFonts } from '../fonts'
-
-registerFonts()
 
 /** Makes everything with a `data-clip` playable. The page reads the same without it. */
 let current: HTMLAudioElement | undefined

@@ -49,31 +49,31 @@ export function stop() {
   playing.value = null
 }
 
-export async function play(path: string | null, key = path ?? '', rate = 1): Promise<void> {
-  if (!path) return
+/** How a clip finished. "stopped" means something else took over or the browser paused it. */
+export type Played = 'ended' | 'stopped' | 'failed'
+
+/** Replaces whatever is playing, and settles once this clip is over. */
+export async function play(path: string | null, key = path ?? '', rate = 1): Promise<Played> {
   stop()
+  if (!path) return 'failed'
   const mine = turn
   playing.value = key
-  let src: string
-  try {
-    src = await clipUrl(path)
-  } catch {
-    blobs.delete(path)
-    if (mine === turn) playing.value = null
-    return
+  const audio = await clipUrl(path).then((src) => new Audio(src), () => { blobs.delete(path); return null })
+  if (mine !== turn) return 'stopped'
+  if (!audio) {
+    playing.value = null
+    return 'failed'
   }
-  if (mine !== turn) return
-  const audio = new Audio(src)
   audio.playbackRate = rate
   current = audio
-  audio.onended = audio.onerror = () => {
-    if (current === audio) playing.value = null
-  }
-  try {
-    await audio.play()
-  } catch {
-    if (current === audio) playing.value = null
-  }
+  const how = await new Promise<Played>((done) => {
+    audio.onpause = () => done(audio.ended ? 'ended' : 'stopped')
+    audio.onended = () => done('ended')
+    audio.onerror = () => done('failed')
+    audio.play().catch(() => done(mine === turn ? 'failed' : 'stopped'))
+  })
+  if (current === audio) playing.value = null
+  return how
 }
 
 export const playContent = (kind: AudioKind, id: string, rate = 1) => play(clipPath(kind, id), `${kind}:${id}`, rate)

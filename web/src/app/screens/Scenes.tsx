@@ -18,7 +18,7 @@ function SceneCard({ scene }: { scene: Scene }) {
   )
 }
 
-/** Four scenes with a link to the rest. A different `from` shows a different four. */
+/** A few scenes with a link to the rest. A different `from` shows different ones. */
 export function SceneStrip({ from = 0 }: { from?: number }) {
   const { scenes } = requireContent()
   return (
@@ -55,10 +55,11 @@ export function Scenes() {
   )
 }
 
-/** What the stage is showing: the still, or one line, which carries on to the next when `through` is set. */
+/** The line on stage. It carries on to the next when `through` is set, and `spoken` settles when its clip is over. */
 interface Cue {
   line: number
   through: boolean
+  spoken: Promise<unknown>
 }
 
 function Stage({ scene, cue, onEnd }: { scene: Scene; cue: Cue | null; onEnd: () => void }) {
@@ -84,8 +85,12 @@ function Stage({ scene, cue, onEnd }: { scene: Scene; cue: Cue | null; onEnd: ()
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     svg?.setCurrentTime(still ? line.end : line.start)
     if (!still) svg?.unpauseAnimations()
-    const timer = setTimeout(() => { svg?.pauseAnimations(); onEnd() }, (line.end - line.start) * 1000)
-    return () => clearTimeout(timer)
+    let live = true
+    const timer = setTimeout(() => {
+      svg?.pauseAnimations()
+      void cue.spoken.then(() => { if (live) onEnd() })
+    }, (line.end - line.start) * 1000)
+    return () => { live = false; clearTimeout(timer) }
   }, [markup, cue])
 
   return (
@@ -113,9 +118,8 @@ export function SceneDetail({ id }: { id: string }) {
   if (!scene) return <Empty>That scene doesn't exist. <a href={href('scenes')}>All scenes</a></Empty>
 
   const show = (line: number, through = false) => {
-    setCue({ line, through })
+    setCue({ line, through, spoken: playContent('sceneLine', lineKey(scene, scene.lines[line]!)) })
     setRunning(true)
-    void playContent('sceneLine', lineKey(scene, scene.lines[line]!))
   }
   const end = () => {
     if (cue?.through && cue.line < scene.lines.length - 1) show(cue.line + 1, true)

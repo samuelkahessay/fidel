@@ -50,7 +50,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,json,woff2,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,json,woff2,svg,png,webmanifest}', 'scenes/*.webp'],
         globIgnores: ['strokes/**', 'audio/**', 'screenshots/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: null,
@@ -61,7 +61,7 @@ export default defineConfig({
             options: { cacheName: 'fidel-audio', rangeRequests: true, expiration: { maxEntries: 4000 } },
           },
           {
-            urlPattern: ({ url }) => /\/(strokes|scenes|screenshots)\//.test(url.pathname),
+            urlPattern: ({ url }) => /\/(strokes|screenshots)\//.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'fidel-assets', expiration: { maxEntries: 600 } },
           },

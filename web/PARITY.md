@@ -26,7 +26,7 @@ Fidel opens directly in the browser. Web and iOS share the curriculum in `curric
 | | Phrasebook (706), vocabulary by category (1,038), search | Include | |
 | | Numbers, Ethiopian months, ordinals, fractions | Include | |
 | | Cultural notes (90) | Include | |
-| **Audio** | Bundled generated pronunciation clips (3,374) | Include | Served from the same files. Delivery strategy is decided by measurement in Part C. |
+| **Audio** | Bundled generated pronunciation clips (3,374 on the web, 55 of them only for scenes) | Include | Served from the same files. Delivery strategy is decided by measurement in Part C. |
 | | System text-to-speech fallback for text without a clip | Exclude | Browser voices for `am-ET` are rare and poor, so text without a clip just has no play button. |
 | **Selam** | On-device AI tutor (Apple Foundation Models) | Exclude | Apple Foundation Models is unavailable in the browser. You → Selam on iPhone explains the iOS tutor. Existing `#/selam` links still work. |
 | **You** | XP, levels, streaks with weekly freezes, achievements | Include | Same `UserProgress` rules (`checkStreak`, freeze grants). |

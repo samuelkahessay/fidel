@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildContent } from '../../plugins/content'
+import { artworkFaults } from './artwork'
 
 const root = path.resolve(__dirname, '../../../curriculum')
 const content = buildContent()
@@ -54,12 +55,25 @@ describe('scenes', () => {
   for (const scene of content.scenes) {
     it(scene.title, () => {
       const art = fs.readFileSync(path.join(root, 'Scenes', `${scene.id}.svg`), 'utf8')
-      // The app inlines this markup, so it may only draw.
-      expect(art).not.toMatch(/<script|<foreignObject|<image|<a[\s>]|\son\w+=|href="(?!#)|url\((?!#)/i)
+      expect(artworkFaults(art)).toEqual([])
       expect(fs.existsSync(path.join(root, 'Scenes', `${scene.id}.webp`))).toBe(true)
       expect(scene.lines.map((l) => l.lineNum)).toEqual(scene.lines.map((_, i) => i + 1))
       const times = scene.lines.flatMap((l) => [l.start, l.end])
       expect(times).toEqual([...times].sort((a, b) => a - b))
     })
+  }
+})
+
+describe('artwork check', () => {
+  const wrap = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg">${body}</svg>`
+  it('accepts drawing', () => {
+    expect(artworkFaults(wrap('<g fill="url(#sky)"><use href="#cup"/><text x="1">ቡና</text></g>'))).toEqual([])
+  })
+  for (const body of [
+    '<script>1</script>', '<style>.btn{display:none}</style>', '<foreignObject/>', '<g onclick="x()"/>', '<g style="position:fixed"/>',
+    '<use href="https://example.com/a.svg#b"/>', '<g fill="url(https://example.com/a)"/>', '<set attributeName="href" to="#x"/>',
+    "<g onclick='x()'/>", '<g fill="&#106;"/>', '<!-- --><g/>',
+  ]) {
+    it(`rejects ${body}`, () => expect(artworkFaults(wrap(body))).not.toEqual([]))
   }
 })

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { content, openApp, totalXP } from './helpers'
 
 test('the gallery opens a scene, and tapping a line plays its clip', async ({ page }) => {
@@ -24,6 +24,40 @@ test('playing a scene moves through its lines and can be stopped', async ({ page
   await page.getByRole('button', { name: 'Stop' }).click()
   await expect(page.locator('[aria-current="true"].scene-line')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Play scene' })).toBeVisible()
+})
+
+/** Records how each clip on the page finishes, as "ended <n>" or "cut <n>" in the order they started. */
+async function recordClips(page: Page) {
+  await page.addInitScript(() => {
+    const log: string[] = ((window as unknown as { clips: string[] }).clips = [])
+    let count = 0
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      const n = ++count
+      this.addEventListener('playing', () => log.push(`playing ${n}`), { once: true })
+      this.addEventListener('pause', () => log.push(`${this.ended ? 'ended' : 'cut'} ${n}`), { once: true })
+      return play.call(this)
+    }
+  })
+  return () => page.evaluate(() => (window as unknown as { clips: string[] }).clips)
+}
+
+test('a scene waits for each clip, however late it loads', async ({ page }) => {
+  const clips = await recordClips(page)
+  await page.route('**/audio/**', async (route) => { await new Promise((r) => setTimeout(r, 1200)); await route.continue() })
+  await openApp(page, 'scene/coffee')
+  await page.getByRole('button', { name: 'Play scene' }).click()
+  await expect(page.getByRole('button', { name: 'Play scene' })).toBeVisible({ timeout: 20_000 })
+  expect(await clips()).toEqual(['playing 1', 'ended 1', 'playing 2', 'ended 2'])
+})
+
+test('a line without a clip silences the one before it', async ({ page }) => {
+  const clips = await recordClips(page)
+  await openApp(page, 'scene/missing-key')
+  await page.getByRole('button', { name: /on the table/ }).click()
+  await expect.poll(clips).toEqual(['playing 1'])
+  await page.getByRole('button', { name: /Where’s the key/ }).click()
+  await expect.poll(clips).toEqual(['playing 1', 'cut 1'])
 })
 
 test('answering every line of a scene awards XP and offers the next scene', async ({ page }) => {
@@ -67,4 +101,17 @@ test('listening hides the words until you answer', async ({ page }) => {
     await page.getByRole('button', { name: /^(Next|See results)$/ }).click()
   }
   await expect(page.getByRole('status')).toContainText('of 10 correct')
+})
+
+test('listening offers to skip a clip that cannot play, without scoring it', async ({ page }) => {
+  await openApp(page, 'practice/listening')
+  await page.route('**/audio/**', (route) => route.abort())
+  await page.getByRole('button', { name: 'Listen', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText("This clip couldn't play")
+  await page.getByRole('button', { name: 'Skip', exact: true }).click()
+  for (let i = 2; i <= 10; i++) {
+    await page.locator('.option').first().click()
+    await page.getByRole('button', { name: /^(Next|See results)$/ }).click()
+  }
+  await expect(page.getByRole('status')).toContainText('of 9 correct, 1 skipped')
 })

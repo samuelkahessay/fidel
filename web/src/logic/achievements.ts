@@ -24,7 +24,9 @@ export const achievements: Achievement[] = [
   { id: 'streak_7', title: 'Week Warrior', description: 'Maintain a 7-day streak', requirement: 7, measure: streak },
   { id: 'streak_30', title: 'Dedicated Learner', description: 'Maintain a 30-day streak', requirement: 30, measure: streak },
   { id: 'conversationalist', title: 'Conversationalist', description: 'Practice 5 conversations', requirement: 5, measure: conversations },
-  { id: 'social_butterfly', title: 'Social Butterfly', description: 'Practice all 29 conversations', requirement: 29, measure: conversations },
+  { id: 'social_butterfly', title: 'Social Butterfly', description: 'Practice all 29 conversations', requirement: 29,
+    // 29 was withdrawn from the course. Learners who practiced it keep it in their record.
+    measure: (p) => p.conversationsPracticed.filter((id) => id !== 29).length },
   { id: 'xp_100', title: 'Rising Star', description: 'Earn 100 XP', requirement: 100, measure: xp },
   { id: 'xp_500', title: 'Shining Star', description: 'Earn 500 XP', requirement: 500, measure: xp },
   { id: 'xp_1000', title: 'Superstar', description: 'Earn 1000 XP', requirement: 1000, measure: xp },

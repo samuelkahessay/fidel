@@ -203,6 +203,7 @@ web/tests/e2e/practice.spec.ts
 web/tests/e2e/reference-you.spec.ts
 web/tests/e2e/scenes.spec.ts
 web/tests/e2e/tracing.spec.ts
+web/tests/unit/artwork.ts
 web/tests/unit/curriculum.test.ts
 web/tests/unit/golden.test.ts
 web/tsconfig.json

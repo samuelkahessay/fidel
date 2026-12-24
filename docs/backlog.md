@@ -16,6 +16,9 @@ No active backlog items.
 
 - 2026-12-24 [content] Ask a fluent speaker to review the 20 scenes, by reading the lines in `scenes.json` and listening to `curriculum/Audio/scenes/chatterbox`. Five lines have no clip because no take passed the recognizer.
 - 2026-12-24 [content] Check `ከስኳር` ("with sugar") in conversation 3 and `እሱን ይምጣ` ("I'll have that") in conversation 20. Both look unidiomatic. `በስኳር` is the likely form of the first. The scenes leave both out.
+- 2026-12-24 [content] Ask the same reviewer whether `እየዘነበ ነው` suits "It's raining" better than `ዝናብ ይዘንባል`, and `ይህ ስንት ነው?` suits "How much is this?" better than `ይህ ምን ያህል ነው?`. The scenes, phrases and conversations use the second of each.
+- 2026-12-24 [content] Choose one spelling for `ቀ`. The character chart writes `q`, while words and phrases write `k` (`kulif`, `dakika`). `መቼ` appears as both `macha` and `meche`.
+- 2026-12-24 [ios] Before importing curriculum 1.1.0, teach `tools/update_course.py` to skip the web-only files, and lower the Social Butterfly goal from 30 to 29 without counting retired conversation 29.
 - 2026-12-24 [content] Write a new "City or Countryside?" dialogue. Conversation 29 was removed because its only line was placeholder text from a failed generation.
 
 ## Later

@@ -4,7 +4,9 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   test('the alphabet page shows all 238 characters', async ({ page }) => {
+    const font = page.waitForResponse((r) => r.url().endsWith('NotoSansEthiopic.woff2') && r.ok())
     await page.goto('./guide/alphabet/')
+    await font
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Amharic alphabet')
     await expect(page.locator('.chart-table tbody td')).toHaveCount(238)
     await expect(page.getByText('Select a character to hear it')).toBeHidden()

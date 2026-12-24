@@ -9,6 +9,7 @@
 import path from 'node:path'
 import type { Plugin } from 'vite'
 import type { FidelCharacter, NumericReference, Scene } from '../src/content/types'
+import { fontFace } from '../src/fonts'
 import { buildContent } from './content'
 
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
@@ -25,11 +26,11 @@ function alphabet(chart: FidelCharacter[], { base, clip }: Site): string {
   const rows = new Map<number, FidelCharacter[]>()
   for (const c of chart) rows.set(c.rowIndex, [...(rows.get(c.rowIndex) ?? []), c])
   const body = [...rows.values()].map((row) => `<tr><th scope="row">${escape(row[0]!.consonant)}</th>${row.map((c) =>
-    `<td${clip(`fidelCharacter:${c.rowIndex}-${c.vowelOrder}`)}><b lang="am">${c.character}</b> <small>${escape(c.romanization)}</small></td>`).join('')}</tr>`)
+    `<td${clip(`fidelCharacter:${c.rowIndex}-${c.vowelOrder}`)}><b lang="am">${escape(c.character)}</b> <small>${escape(c.romanization)}</small></td>`).join('')}</tr>`)
   return `
 <h1>The Amharic alphabet</h1>
-<p class="lead">Amharic is written in ${am('ፊደል')} (<i>fidel</i>), the Ge'ez script. Each character is a whole syllable: a consonant with a vowel built in.</p>
-<p>Read the chart across. The first column is the base form, and each column to the right changes the shape a little to change the vowel. Learn the seven changes and the same patterns help you through all ${rows.size} rows. Amharic runs left to right and has no capital letters.</p>
+<p class="lead">Amharic is written in ${am('ፊደል')} (<i>fidel</i>), the Ge'ez script. Most characters are a whole syllable, a consonant with a vowel built in. The sixth form can also be the consonant alone.</p>
+<p>Read the chart across. The first column is the base form, and each column to the right changes the shape a little to change the vowel. Learn the seven changes and the same patterns help you through all ${rows.size} rows. Amharic runs left to right and has no capital letters. A few extra characters carry a <i>w</i> sound, such as ${am('ቋ')} (<i>qwa</i>), and aren't in this chart.</p>
 <p>Columns 1 and 4 are both written <i>a</i> here. In most rows the first is short, near the <i>a</i> in <i>about</i>, and the fourth is open, as in <i>father</i>.</p>
 <div class="cta"><a class="btn primary" href="${base}#/practice/tracing">Trace the characters</a><a class="btn secondary" href="${base}#/reference/fidel">Open the chart in Fidel</a></div>
 <p class="fine needs-js" hidden>Select a character to hear it. The pronunciation is generated.</p>
@@ -70,7 +71,7 @@ ${table('Counting', ['Number', 'Amharic', 'Say it'], n.numbers.map((x) => [x.val
 ${table('Fractions', ['Fraction', 'Amharic', 'Say it'], n.fractions.map((x) => [escape(x.english), ...say(x)]))}</div>
 </div>
 <h2>The thirteen months</h2>
-<p>The Ethiopian calendar has twelve months of 30 days and a thirteenth, ${am('ጳጉሜ')} (<i>pagume</i>), of five days, or six in a leap year. The year begins with ${am('መስከረም')} (<i>maskerem</i>) on September 11, or September 12 in the year before a Gregorian leap year. The year number runs seven or eight behind the Gregorian one.</p>
+<p>The Ethiopian calendar has twelve months of 30 days and a thirteenth, ${am('ጳጉሜ')} (<i>pagume</i>), of five days, or six in a leap year. The year begins with ${am('መስከረም')} (<i>maskerem</i>) on September 11, or September 12 in the year before a Gregorian leap year. That holds until 2098, because the two calendars skip leap years differently. The year number runs seven or eight behind the Gregorian one.</p>
 ${table('Months of the Ethiopian year', ['Month', 'Amharic', 'Say it', 'Gregorian'], n.months.map((x) => [String(x.month), ...say(x), escape(x.gregorian)]))}`
 }
 
@@ -96,14 +97,14 @@ export function fidelGuide(): Plugin {
           const content = buildContent()
           const site: Site = {
             base,
-            clip: (key) => (content.audio[key] ? ` data-clip="${base}audio/${content.audio[key]}"` : ''),
+            clip: (key) => (content.audio[key] ? ` data-clip="${escape(`${base}audio/${content.audio[key]}`)}"` : ''),
           }
           const body = {
             alphabet: () => alphabet(content.fidelChart, site),
             scenes: () => scenes(content.scenes, site),
             numbers: () => numbers(content.numbers, site),
           }[name]()
-          html = html.replace(`<!-- guide:${name} -->`, () => body)
+          html = html.replace(`<!-- guide:${name} -->`, () => body).replace('</head>', `  <style>${fontFace(base)}</style>\n  </head>`)
         }
         if (!origin || page === 'app' || ctx.path.endsWith('404.html')) return html
         return html

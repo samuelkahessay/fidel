@@ -6,7 +6,8 @@ CodeAV stores a scene as JSON with one animated SVG. The caption band is painted
 last, over a `tint` rectangle, so everything before that rectangle is artwork.
 This keeps the artwork, drops definitions only the captions used, shortens
 coordinates and writes curriculum/Scenes/<id>.svg. Lines, timing and clips live
-in curriculum/Data/scenes.json.
+in curriculum/Data/scenes.json. Run `npm test` in web/ afterwards. It rejects
+artwork that does anything but draw.
 """
 import json
 import re
@@ -17,7 +18,6 @@ from xml.etree import ElementTree
 SCENES = Path(__file__).resolve().parents[1] / 'curriculum/Scenes'
 VIEW_BOX = '0 0 1080 1296'
 CAPTIONS = re.compile(r'<rect x="0" y="0" width="1080" height="1920" fill="url\(#tint\)"\s*/>')
-FORBIDDEN = re.compile(r'<script|<foreignObject|<image|\son\w+=|(?:href|src)="(?!#)|url\((?!#)', re.I)
 
 
 def definitions(defs):
@@ -52,8 +52,6 @@ def artwork(svg):
         queue |= references(dict(available)[name])
     kept = ''.join(markup for name, markup in available if name in keep)
     out = shorten(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VIEW_BOX}" preserveAspectRatio="xMidYMid slice"><defs>{kept}</defs>{art}</svg>')
-    if FORBIDDEN.search(out.replace('http://www.w3.org/2000/svg', '')):
-        raise SystemExit('artwork contains scripts, handlers or outside references')
     ElementTree.fromstring(out)
     return out
 

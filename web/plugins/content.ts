@@ -160,7 +160,7 @@ export function fidelContent(): Plugin {
         next()
       })
     },
-    // Emitted into the bundle itself. The service worker precaches all of it except the posters.
+    // Precached by the service worker, so emitted into the bundle itself.
     async generateBundle() {
       for (const file of fs.readdirSync(scenesDir)) {
         this.emitFile({ type: 'asset', fileName: `scenes/${file}`, source: fs.readFileSync(path.join(scenesDir, file)) })
