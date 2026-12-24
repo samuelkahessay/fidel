@@ -47,7 +47,7 @@ function scenes(list: Scene[], { base, clip }: Site): string {
 <h1>Everyday Amharic in ${list.length} scenes</h1>
 <p class="lead">Short exchanges you can use: ordering coffee, asking the price, answering the door. Each has the Amharic, how to say it, and the English.</p>
 <p class="fine">Voices are generated. A native speaker hasn't checked these lines, and <a href="https://github.com/samuelkahessay/fidel/issues/new?template=content-correction.yml">corrections are welcome</a>.</p>
-<div class="guide-scenes">${list.map((scene) => `
+<div class="guide-scenes">${list.map((scene) => ({ ...scene, id: escape(scene.id) })).map((scene) => `
 <section id="${scene.id}" aria-labelledby="${scene.id}-title">
 <img src="${base}scenes/${scene.id}.webp" alt="" width="540" height="648" loading="lazy" />
 <div><h2 id="${scene.id}-title">${escape(scene.title)} ${am(scene.keyword)}</h2>
@@ -66,13 +66,13 @@ function numbers(n: NumericReference, { base }: Site): string {
 <p class="lead">Learn one to ten, then the tens, and you can build the rest. Eleven is ${am('አስራ አንድ')} (<i>asra and</i>), ten and one.</p>
 <div class="cta"><a class="btn primary" href="${base}#/reference/numbers">Open the numbers in Fidel</a></div>
 <div class="tables">
-${table('Counting', ['Number', 'Amharic', 'Say it'], n.numbers.map((x) => [x.value.toLocaleString('en-US'), ...say(x)]))}
-<div>${table('Ordinals', ['Place', 'Amharic', 'Say it'], n.ordinals.map((x) => [String(x.value), ...say(x)]))}
+${table('Counting', ['Number', 'Amharic', 'Say it'], n.numbers.map((x) => [escape(x.value.toLocaleString('en-US')), ...say(x)]))}
+<div>${table('Ordinals', ['Place', 'Amharic', 'Say it'], n.ordinals.map((x) => [escape(String(x.value)), ...say(x)]))}
 ${table('Fractions', ['Fraction', 'Amharic', 'Say it'], n.fractions.map((x) => [escape(x.english), ...say(x)]))}</div>
 </div>
 <h2>The thirteen months</h2>
 <p>The Ethiopian calendar has twelve months of 30 days and a thirteenth, ${am('ጳጉሜ')} (<i>pagume</i>), of five days, or six in a leap year. The year begins with ${am('መስከረም')} (<i>maskerem</i>) on September 11, or September 12 in the year before a Gregorian leap year. That holds until 2098, because the two calendars skip leap years differently. The year number runs seven or eight behind the Gregorian one.</p>
-${table('Months of the Ethiopian year', ['Month', 'Amharic', 'Say it', 'Gregorian'], n.months.map((x) => [String(x.month), ...say(x), escape(x.gregorian)]))}`
+${table('Months of the Ethiopian year', ['Month', 'Amharic', 'Say it', 'Gregorian'], n.months.map((x) => [escape(String(x.month)), ...say(x), escape(x.gregorian)]))}`
 }
 
 export const guides = ['alphabet', 'scenes', 'numbers'] as const

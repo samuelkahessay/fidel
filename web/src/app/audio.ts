@@ -24,6 +24,8 @@ export function wordClip(amharic: string): string | null {
 }
 
 const blobs = new Map<string, Promise<string>>()
+/** Clips are about 15 KB, so one that takes this many milliseconds has stalled. */
+const loadTimeout = 8000
 
 /**
  * Fetches the whole clip (a cacheable 200, unlike the 206 range responses an
@@ -33,7 +35,7 @@ function clipUrl(path: string): Promise<string> {
   if (!blobs.has(path)) {
     blobs.set(
       path,
-      fetch(`${import.meta.env.BASE_URL}audio/${path}`).then(async (r) => {
+      fetch(`${import.meta.env.BASE_URL}audio/${path}`, { signal: AbortSignal.timeout(loadTimeout) }).then(async (r) => {
         if (!r.ok) throw new Error(`audio ${path}: HTTP ${r.status}`)
         return URL.createObjectURL(await r.blob())
       }),

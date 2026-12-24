@@ -51,6 +51,23 @@ test('a scene waits for each clip, however late it loads', async ({ page }) => {
   expect(await clips()).toEqual(['playing 1', 'ended 1', 'playing 2', 'ended 2'])
 })
 
+for (const button of ['Stop', 'Your turn']) {
+  test(`${button} keeps the next line from starting`, async ({ page }) => {
+    const clips = await recordClips(page)
+    // Later than the first line's animation, so only the clip is holding the scene there.
+    await page.route('**/audio/**', async (route) => { await new Promise((r) => setTimeout(r, 3500)); await route.continue() })
+    await openApp(page, 'scene/coffee')
+    await page.getByRole('button', { name: 'Play scene' }).click()
+    await expect.poll(clips).toEqual(['playing 1'])
+    let requests = 0
+    page.on('request', (r) => { if (r.url().includes('/audio/')) requests++ })
+    await page.getByRole('button', { name: button }).click()
+    await expect.poll(clips).toEqual(['playing 1', 'cut 1'])
+    await page.waitForTimeout(500)
+    expect(requests).toBe(0)
+  })
+}
+
 test('a line without a clip silences the one before it', async ({ page }) => {
   const clips = await recordClips(page)
   await openApp(page, 'scene/missing-key')
@@ -114,4 +131,11 @@ test('listening offers to skip a clip that cannot play, without scoring it', asy
     await page.getByRole('button', { name: /^(Next|See results)$/ }).click()
   }
   await expect(page.getByRole('status')).toContainText('of 9 correct, 1 skipped')
+})
+
+test('listening gives up on a clip that never arrives', async ({ page }) => {
+  await openApp(page, 'practice/listening')
+  await page.route('**/audio/**', () => { /* Never answered. */ })
+  await page.getByRole('button', { name: 'Listen', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText("This clip couldn't play", { timeout: 12_000 })
 })

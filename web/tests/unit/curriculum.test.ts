@@ -52,11 +52,14 @@ it('bundles every pronunciation clip the content refers to', () => {
 })
 
 describe('scenes', () => {
+  it('are the only artwork, since the build ships the whole folder', () => {
+    const listed = content.scenes.flatMap((s) => [`${s.id}.svg`, `${s.id}.webp`])
+    expect(fs.readdirSync(path.join(root, 'Scenes')).filter((f) => !f.startsWith('.')).sort()).toEqual(listed.sort())
+  })
   for (const scene of content.scenes) {
     it(scene.title, () => {
       const art = fs.readFileSync(path.join(root, 'Scenes', `${scene.id}.svg`), 'utf8')
       expect(artworkFaults(art)).toEqual([])
-      expect(fs.existsSync(path.join(root, 'Scenes', `${scene.id}.webp`))).toBe(true)
       expect(scene.lines.map((l) => l.lineNum)).toEqual(scene.lines.map((_, i) => i + 1))
       const times = scene.lines.flatMap((l) => [l.start, l.end])
       expect(times).toEqual([...times].sort((a, b) => a - b))
@@ -71,7 +74,7 @@ describe('artwork check', () => {
   })
   for (const body of [
     '<script>1</script>', '<style>.btn{display:none}</style>', '<foreignObject/>', '<g onclick="x()"/>', '<g style="position:fixed"/>',
-    '<use href="https://example.com/a.svg#b"/>', '<g fill="url(https://example.com/a)"/>', '<set attributeName="href" to="#x"/>',
+    '<use href="https://example.com/a.svg#b"/>', '<g fill="url(https://example.com/a)"/>', '<g fill="\\75rl(https://example.com/a)"/>', '<set attributeName="href" to="#x"/>',
     "<g onclick='x()'/>", '<g fill="&#106;"/>', '<!-- --><g/>',
   ]) {
     it(`rejects ${body}`, () => expect(artworkFaults(wrap(body))).not.toEqual([]))

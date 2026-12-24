@@ -18,7 +18,8 @@ export function artworkFaults(svg: string): string[] {
     for (const [, key, value] of attrs.matchAll(/([\w:-]+)="([^"]*)"/g) as Iterable<[string, string, string]>) {
       if (key === 'xmlns' && value === 'http://www.w3.org/2000/svg') continue
       const local = key === 'href' ? /^#[\w-]+$/.test(value) : !/url\(/i.test(value.replace(/url\(#[\w-]+\)/g, ''))
-      if (!attributes.has(key) || !local || (key === 'attributeName' && !animated.has(value))) faults.add(`${key}="${value}"`)
+      // A backslash can spell url() in a way this doesn't recognize.
+      if (!attributes.has(key) || !local || value.includes('\\') || (key === 'attributeName' && !animated.has(value))) faults.add(`${key}="${value}"`)
     }
     return ''
   })

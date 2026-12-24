@@ -62,7 +62,7 @@ interface Cue {
   spoken: Promise<unknown>
 }
 
-function Stage({ scene, cue, onEnd }: { scene: Scene; cue: Cue | null; onEnd: () => void }) {
+function Stage({ scene, cue, onEnd }: { scene: Scene; cue: Cue | null; onEnd: (cue: Cue) => void }) {
   const host = useRef<HTMLDivElement>(null)
   const [markup, setMarkup] = useState('')
   useEffect(() => {
@@ -85,12 +85,11 @@ function Stage({ scene, cue, onEnd }: { scene: Scene; cue: Cue | null; onEnd: ()
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     svg?.setCurrentTime(still ? line.end : line.start)
     if (!still) svg?.unpauseAnimations()
-    let live = true
     const timer = setTimeout(() => {
       svg?.pauseAnimations()
-      void cue.spoken.then(() => { if (live) onEnd() })
+      void cue.spoken.then(() => onEnd(cue))
     }, (line.end - line.start) * 1000)
-    return () => { live = false; clearTimeout(timer) }
+    return () => clearTimeout(timer)
   }, [markup, cue])
 
   return (
@@ -112,20 +111,24 @@ export function SceneDetail({ id }: { id: string }) {
   const index = scenes.findIndex((s) => s.id === id)
   const scene = scenes[index]
   const [cue, setCue] = useState<Cue | null>(null)
+  /** Changes at once, unlike state, so a cue that ends as you press Stop can't start the next line. */
+  const latest = useRef<Cue | null>(null)
   const [running, setRunning] = useState(false)
   const [checking, setChecking] = useState(false)
-  useEffect(() => stop, [])
+  useEffect(() => () => { latest.current = null; stop() }, [])
   if (!scene) return <Empty>That scene doesn't exist. <a href={href('scenes')}>All scenes</a></Empty>
 
   const show = (line: number, through = false) => {
-    setCue({ line, through, spoken: playContent('sceneLine', lineKey(scene, scene.lines[line]!)) })
+    latest.current = { line, through, spoken: playContent('sceneLine', lineKey(scene, scene.lines[line]!)) }
+    setCue(latest.current)
     setRunning(true)
   }
-  const end = () => {
-    if (cue?.through && cue.line < scene.lines.length - 1) show(cue.line + 1, true)
+  const end = (ended: Cue) => {
+    if (ended !== latest.current) return
+    if (ended.through && ended.line < scene.lines.length - 1) show(ended.line + 1, true)
     else setRunning(false)
   }
-  const reset = () => { stop(); setCue(null); setRunning(false) }
+  const reset = () => { latest.current = null; stop(); setCue(null); setRunning(false) }
 
   return (
     <div class="stack">
