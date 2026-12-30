@@ -109,3 +109,16 @@ test('Pronunciation plays the generated clip', async ({ page }) => {
   await page.getByRole('button', { name: 'Listen' }).click()
   expect((await audio).ok()).toBeTruthy()
 })
+
+test('Reading gives text feedback for each answer without relying on colour', async ({ page }) => {
+  await openApp(page, 'practice/reading/rp-5')
+  const questions = page.locator('fieldset')
+  const first = questions.first()
+  const next = questions.nth(1)
+  await first.getByRole('button', { name: 'By car' }).click()
+  await expect(first.locator('[aria-live="polite"]')).toHaveText('Incorrect. Correct answer: By bus')
+  await expect(next.locator('[aria-live="polite"]')).toHaveText('')
+  await next.getByRole('button', { name: 'Reads email' }).click()
+  await expect(next.locator('[aria-live="polite"]')).toHaveText('Correct!')
+  await expect(first.locator('[aria-live="polite"]')).toHaveText('Incorrect. Correct answer: By bus')
+})

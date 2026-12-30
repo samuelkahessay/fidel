@@ -72,6 +72,11 @@ export function Reading({ id }: { id?: string }) {
               </button>
             ))}
           </div>
+          <div aria-live="polite" aria-atomic="true">
+            {answers[i] !== undefined && (
+              answers[i] === q.answerIndex ? 'Correct!' : `Incorrect. Correct answer: ${q.options[q.answerIndex]}`
+            )}
+          </div>
         </fieldset>
       ))}
       {answered === passage.questions.length && (
